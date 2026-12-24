@@ -1,0 +1,46 @@
+// Create these measures in the transformed_sales table (Modeling → New measure).
+
+Total Net Sales =
+SUM ( transformed_sales[net_sales] )
+
+Total Orders =
+DISTINCTCOUNT ( transformed_sales[order_id] )
+
+Total Quantity =
+SUM ( transformed_sales[quantity] )
+
+Average Order Value =
+DIVIDE ( [Total Net Sales], [Total Orders] )
+
+Total Customers =
+DISTINCTCOUNT ( transformed_sales[customer_id] )
+
+// Import powerbi/data/etl_kpi_summary.csv as a table named etl_kpi_summary.
+// These measures use the exact columns in that helper CSV.
+
+Data Quality % =
+DIVIDE (
+    CALCULATE (
+        MAX ( etl_kpi_summary[metric_value] ),
+        etl_kpi_summary[metric] = "Data Quality Percentage"
+    ),
+    100
+)
+
+Valid Records =
+CALCULATE (
+    MAX ( etl_kpi_summary[metric_value] ),
+    etl_kpi_summary[metric] = "Valid Records"
+)
+
+Rejected Records =
+CALCULATE (
+    MAX ( etl_kpi_summary[metric_value] ),
+    etl_kpi_summary[metric] = "Rejected Records"
+)
+
+Total Source Records =
+CALCULATE (
+    MAX ( etl_kpi_summary[metric_value] ),
+    etl_kpi_summary[metric] = "Total Source Records"
+)
