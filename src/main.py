@@ -1,0 +1,161 @@
+"""Orchestrate the implemented NovaMart extraction, profiling, and transform stages."""
+
+from __future__ import annotations
+
+import json
+import logging
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from src.extraction.extract import extract_all_sources, generate_source_profile
+from src.transformation.transform import OUTPUT_PATH, transform_data
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = PROJECT_ROOT / "config" / "config.json"
+EXAMPLE_CONFIG = PROJECT_ROOT / "config" / "config.example.json"
+LOGGER = logging.getLogger("novamart.pipeline")
+REQUIRED_SOURCE_PATHS = ("sales", "customers", "products", "stores")
+
+
+class _JsonLogFormatter(logging.Formatter):
+    """Format each pipeline log event as one JSON object per line."""
+
+    EXTRA_FIELDS = ("event", "run_id", "status", "duration_seconds", "details")
+
+    def format(self, record: logging.LogRecord) -> str:
+        payload: dict[str, Any] = {
+            "timestamp": datetime.fromtimestamp(record.created, timezone.utc).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "message": record.getMessage(),
+        }
+        for field in self.EXTRA_FIELDS:
+            if hasattr(record, field):
+                payload[field] = getattr(record, field)
+        if record.exc_info:
+            payload["exception"] = self.formatException(record.exc_info)
+        return json.dumps(payload, ensure_ascii=False, default=str)
+
+
+def _configure_logging() -> None:
+    """Install structured console logging when the host has no handler yet."""
+    root = logging.getLogger()
+    root.setLevel(min(root.level or logging.WARNING, logging.INFO))
+    if not root.handlers:
+        handler = logging.StreamHandler(sys.stdout)
+        handler.setFormatter(_JsonLogFormatter())
+        root.addHandler(handler)
+
+
+def load_config(config_path: str | Path | None = None) -> dict[str, Any]:
+    """Load project JSON config, preferring config.json to the example file."""
+    if config_path is None:
+        path = DEFAULT_CONFIG if DEFAULT_CONFIG.exists() else EXAMPLE_CONFIG
+    else:
+        path = Path(config_path)
+        if not path.is_absolute():
+            path = PROJECT_ROOT / path
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            config = json.load(file)
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"Pipeline configuration not found: {path}") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid pipeline configuration {path}: {exc}") from exc
+
+    paths = config.get("paths")
+    if not isinstance(paths, dict):
+        raise ValueError(f"Pipeline configuration must contain a 'paths' object: {path}")
+    missing = [key for key in REQUIRED_SOURCE_PATHS if not paths.get(key)]
+    if missing:
+        raise ValueError(f"Pipeline configuration is missing paths: {', '.join(missing)}")
+    return config
+
+
+def main(config_path: str | Path | None = None) -> dict[str, Any]:
+    """Run extraction, source profiling, and transformation once.
+
+    Returns a result dictionary with run identifiers, UTC timestamps, duration,
+    counts, output path, and status/error details. Exceptions are logged and
+    represented by a failed result so scheduled callers can inspect status.
+    Validation and database loading are reported as pending integrations; no
+    such work is attempted until their owning modules expose a contract.
+    """
+    _configure_logging()
+    run_id = uuid.uuid4().hex
+    started_at = datetime.now(timezone.utc)
+    source_counts: dict[str, int] = {}
+    transformed_count: int | None = None
+    status = "success"
+    error: str | None = None
+    output_path = str(OUTPUT_PATH)
+
+    LOGGER.info(
+        "Pipeline run started",
+        extra={"event": "pipeline_started", "run_id": run_id, "status": "running"},
+    )
+    try:
+        config = load_config(config_path)
+        sources = extract_all_sources(config_path)
+        source_counts = {name: int(len(frame)) for name, frame in sources.items()}
+        LOGGER.info(
+            "Source extraction completed",
+            extra={"event": "extraction_completed", "run_id": run_id, "details": source_counts},
+        )
+
+        profile = generate_source_profile(config_path, sources=sources)
+        LOGGER.info(
+            "Source profiling completed",
+            extra={"event": "profiling_completed", "run_id": run_id, "details": {"datasets": len(profile)}},
+        )
+
+        transformed = transform_data(sources)
+        transformed_count = int(len(transformed))
+        LOGGER.info(
+            "Transformation completed",
+            extra={"event": "transformation_completed", "run_id": run_id,
+                   "details": {"records": transformed_count, "output_path": output_path}},
+        )
+    except Exception as exc:  # orchestration boundary: produce an inspectable failed run
+        status = "failed"
+        error = f"{type(exc).__name__}: {exc}"
+        LOGGER.exception(
+            "Pipeline run failed",
+            extra={"event": "pipeline_failed", "run_id": run_id, "status": status},
+        )
+
+    ended_at = datetime.now(timezone.utc)
+    duration_seconds = round((ended_at - started_at).total_seconds(), 3)
+    result: dict[str, Any] = {
+        "run_id": run_id,
+        "status": status,
+        "started_at": started_at.isoformat(),
+        "ended_at": ended_at.isoformat(),
+        "duration_seconds": duration_seconds,
+        "source_record_counts": source_counts,
+        "transformed_record_count": transformed_count,
+        "output_path": output_path if transformed_count is not None else None,
+        "integrations": {"validation": "pending_interface", "database_loading": "pending_interface"},
+        "error": error,
+    }
+    LOGGER.info(
+        "Pipeline run finished",
+        extra={"event": "pipeline_finished", "run_id": run_id, "status": status,
+               "duration_seconds": duration_seconds,
+               "details": {"source_record_counts": source_counts,
+                           "transformed_record_count": transformed_count}},
+    )
+    print(
+        f"Pipeline {status}: run_id={run_id}, duration={duration_seconds:.3f}s, "
+        f"sources={source_counts}, transformed={transformed_count}"
+    )
+    return result
+
+
+if __name__ == "__main__":
+    result = main()
+    raise SystemExit(0 if result["status"] == "success" else 1)
