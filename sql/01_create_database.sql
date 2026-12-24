@@ -1,4 +1,4 @@
 
-CREATE DATABASE IF NOT EXISTS novamart_db;
+CREATE DATABASE IF NOT EXISTS novamart_etl_db;
 
-USE novamart_db;
+USE novamart_etl_db;
