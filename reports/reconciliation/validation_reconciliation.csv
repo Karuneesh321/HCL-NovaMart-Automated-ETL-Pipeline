@@ -1,0 +1,15 @@
+Metric,Value
+Run ID,21862cbb9e954936a9097233ea05fade
+Source Records,500
+Valid Records,453
+Rejected Records,47
+Record Count Difference,0
+Missing Orders,0
+Unexpected Orders,0
+Duplicate Valid Orders,0
+Source Net Sales,3312666.79
+Valid Net Sales,3110766.94
+Rejected Net Sales,201899.85
+Sales Difference,0.0
+Validation Summary Matches,True
+Reconciliation Status,PASSED

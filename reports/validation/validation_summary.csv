@@ -1,0 +1,2 @@
+run_id,source_count,valid_count,rejected_count,duplicate_count,missing_mandatory_count,missing_mandatory_cells,valid_percentage,rejected_percentage,count_reconciliation_passed
+534458a5b4ad4724a83076038f73ac04,500,453,47,0,0,0,90.6,9.4,True
