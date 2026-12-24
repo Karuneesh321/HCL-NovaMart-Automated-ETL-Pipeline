@@ -1,0 +1,34 @@
+{"timestamp": "2026-12-24T11:15:46.119077+00:00", "level": "INFO", "event": "pipeline_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "status": "running", "started_at": "2026-12-24T11:15:46.118348+00:00"}
+{"timestamp": "2026-12-24T11:15:46.119410+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "configuration", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.119569+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "configuration", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.119640+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "extraction", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.121582+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.122433+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.123117+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.124961+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.125077+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "extraction", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.125145+00:00", "level": "INFO", "event": "source_counts", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.125201+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "profiling", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.132967+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.133122+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "profiling", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.133189+00:00", "level": "INFO", "event": "profile_summary", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.133239+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "validation", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.146448+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.146590+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "validation", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.146650+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "rejection_persistence", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.147540+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "rejection_persistence", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.147600+00:00", "level": "INFO", "event": "validation_summary", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.147673+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "quality_scorecard", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.148706+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "quality_scorecard", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.148763+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "reconciliation", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.150856+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "reconciliation", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.150916+00:00", "level": "INFO", "event": "quality_reconciliation_summary", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "status": "PASSED"}
+{"timestamp": "2026-12-24T11:15:46.150979+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "transformation", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.170445+00:00", "level": "INFO", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.170663+00:00", "level": "INFO", "event": "stage_completed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "transformation", "status": "success"}
+{"timestamp": "2026-12-24T11:15:46.170737+00:00", "level": "INFO", "event": "stage_started", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "database_loading", "status": "running"}
+{"timestamp": "2026-12-24T11:15:46.212330+00:00", "level": "ERROR", "event": "component_log", "run_id": "62c29e62cacb4df8921027f1a2973d1f"}
+{"timestamp": "2026-12-24T11:15:46.212682+00:00", "level": "ERROR", "event": "stage_failed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "stage": "database_loading", "status": "failed", "error_type": "OperationalError"}
+{"timestamp": "2026-12-24T11:15:46.212859+00:00", "level": "ERROR", "event": "database_loading_summary", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "status": "failed", "database_loading_status": "failed", "error_type": "OperationalError"}
+{"timestamp": "2026-12-24T11:15:46.212930+00:00", "level": "ERROR", "event": "pipeline_failed", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "status": "failed", "error_type": "DatabaseLoadingFailure"}
+{"timestamp": "2026-12-24T11:15:46.212996+00:00", "level": "INFO", "event": "pipeline_finished", "run_id": "62c29e62cacb4df8921027f1a2973d1f", "status": "failed", "audit_log_status": "available", "database_loading_status": "failed", "started_at": "2026-12-24T11:15:46.118348+00:00", "ended_at": "2026-12-24T11:15:46.212974+00:00", "duration_seconds": 0.095}

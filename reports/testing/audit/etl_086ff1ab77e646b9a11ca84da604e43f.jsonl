@@ -1,0 +1,29 @@
+{"timestamp": "2026-12-24T10:16:19.537029+00:00", "level": "INFO", "event": "pipeline_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "status": "running", "started_at": "2026-12-24T10:16:19.536174+00:00"}
+{"timestamp": "2026-12-24T10:16:19.537353+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "configuration", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.537499+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "configuration", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.537561+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "extraction", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.539185+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.539878+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.540360+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.541205+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.541269+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "extraction", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.541316+00:00", "level": "INFO", "event": "source_counts", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.541358+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "profiling", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.548019+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.548169+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "profiling", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.548233+00:00", "level": "INFO", "event": "profile_summary", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.548281+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "validation", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.562379+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.562584+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "validation", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.562643+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "rejection_persistence", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.563686+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "rejection_persistence", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.563746+00:00", "level": "INFO", "event": "validation_summary", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.563816+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "quality_scorecard", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.565026+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "quality_scorecard", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.565113+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "reconciliation", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.567363+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "reconciliation", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.567424+00:00", "level": "INFO", "event": "quality_reconciliation_summary", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "status": "PASSED"}
+{"timestamp": "2026-12-24T10:16:19.567535+00:00", "level": "INFO", "event": "stage_started", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "transformation", "status": "running"}
+{"timestamp": "2026-12-24T10:16:19.589372+00:00", "level": "INFO", "event": "component_log", "run_id": "086ff1ab77e646b9a11ca84da604e43f"}
+{"timestamp": "2026-12-24T10:16:19.589563+00:00", "level": "INFO", "event": "stage_completed", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "stage": "transformation", "status": "success"}
+{"timestamp": "2026-12-24T10:16:19.589634+00:00", "level": "INFO", "event": "pipeline_finished", "run_id": "086ff1ab77e646b9a11ca84da604e43f", "status": "success", "audit_log_status": "available", "started_at": "2026-12-24T10:16:19.536174+00:00", "ended_at": "2026-12-24T10:16:19.589611+00:00", "duration_seconds": 0.053}

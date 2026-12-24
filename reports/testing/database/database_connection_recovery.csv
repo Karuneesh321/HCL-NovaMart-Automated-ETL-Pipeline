@@ -1,0 +1,3 @@
+test_id,scenario,status,details
+INC-05-A,Unavailable database endpoint,PASS,OperationalError
+INC-05-B,Restore database connectivity,PASS,Preserved records=453

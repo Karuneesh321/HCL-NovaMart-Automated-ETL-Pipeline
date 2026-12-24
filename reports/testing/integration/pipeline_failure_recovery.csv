@@ -1,0 +1,4 @@
+test_id,scenario,expected_status,actual_status,run_id,error,status
+INC-01,Missing required discount column,failed,failed,18aed436866f4590b02b97ebf9030b58,ValidationError: sales: missing required columns: discount,PASS
+INC-09,Empty sales dataset,failed,failed,c7213aee70a3454d9ee37ab47083947f,ValidationError: sales: empty source dataset,PASS
+RECOVERY-01,Rerun after source correction,success,success,b87d9af1194b4fd8a5b004474503bd4b,,PASS

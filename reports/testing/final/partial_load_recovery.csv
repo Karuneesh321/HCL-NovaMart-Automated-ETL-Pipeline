@@ -1,0 +1,8 @@
+test,status,details
+INC06-A First chunk executed,PASS,[1000]
+INC06-B Second chunk failure,PASS,"[1000, 200]"
+INC06-C Transaction rollback,PASS,"(453, 453, Decimal('3110766.94'))"
+INC06-D Failure audit,PASS,a9b9d51542be4e09a2ee063c7831c0fb
+INC06-E Pipeline recovery,PASS,a8438fe5f7e240fd8ad698f747200c5a
+INC06-F Final database integrity,PASS,"(453, 453, Decimal('3110766.94'))"
+INC06-G Source restoration,PASS,Original CSV restored

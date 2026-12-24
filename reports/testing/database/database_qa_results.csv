@@ -1,0 +1,9 @@
+test_id,scenario,status,details
+DB-01,Database connection,PASS,novamart_qa_test_db
+DB-02,Schema compatibility,PASS,"DB=19, DataFrame=19"
+DB-03,Initial batch loading,PASS,"Loaded=453, Database=453"
+DB-04,Revenue reconciliation,PASS,"Expected=3110766.94, Actual=3110766.94"
+DB-05,Safe same-batch rerun,FAIL,DatabaseError
+DB-06,Duplicate storage prevention,PASS,Records=453
+DB-07,Incremental mixed batch,FAIL,DatabaseError
+DB-08,Multi-chunk transaction rollback,PASS,"Failed=True, Residual records=0"

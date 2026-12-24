@@ -1,0 +1,5 @@
+test_id,status,details
+DB-05,PASS,"(453, 453, Decimal('3110766.94'))"
+DB-07,PASS,"(454, 454, Decimal('3117953.89'))"
+DB-10,PASS,"(454, 454, Decimal('3117953.89'))"
+DB-09,PASS,"(453, 453, Decimal('3110766.94'))"

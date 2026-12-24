@@ -1,4 +1,3 @@
-
 import os
 
 import pandas as pd
@@ -13,9 +12,7 @@ from src.loading.load import load_sales_data
 @pytest.fixture
 def db_engine():
     if os.getenv("NOVAMART_RUN_MYSQL_TESTS") != "1":
-        pytest.skip(
-            "Set NOVAMART_RUN_MYSQL_TESTS=1 to opt in to isolated MySQL tests."
-        )
+        pytest.skip("Set NOVAMART_RUN_MYSQL_TESTS=1 to opt in to isolated MySQL tests.")
 
     database = os.getenv("NOVAMART_TEST_DB_NAME")
 
