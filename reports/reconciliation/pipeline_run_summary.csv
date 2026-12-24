@@ -1,0 +1,18 @@
+Metric,Value,Evidence
+Run ID,a6d66f2f0fcb44098c03c8652cc0fddb,Final JSONL
+Execution date UTC,2026-12-24 12:41:40,Final JSONL
+Duration seconds,0.737,Final JSONL
+Pipeline status,SUCCESS,Final JSONL
+Successful stages,9,Final JSONL
+Source sales records,500,Earlier validation log
+Valid records,453,Earlier validation log
+Rejected records,47,Earlier validation log
+Acceptance percentage,90.6,Earlier validation log
+Transformed records,453,Team lead confirmation
+MySQL loaded records,453,Final JSONL
+Expected versus loaded count difference,0,Comparison with earlier valid count
+Reconciliation status,PASSED,Final JSONL
+Revenue difference INR,0,Earlier reconciliation log
+Missing loaded records,0,Team lead confirmation
+Value mismatches,0,Team lead confirmation
+Database loading status,completed,Final JSONL

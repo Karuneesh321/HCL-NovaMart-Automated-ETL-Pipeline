@@ -1,0 +1,12 @@
+Metric,Value
+Expected Records,453
+Loaded Records,453
+Record Count Difference,0
+Expected Net Sales,3110766.94
+Loaded Net Sales,3110766.94
+Revenue Difference,0.00
+Duplicate Orders,0
+Missing Orders,0
+Unexpected Orders,0
+Order Revenue Mismatches,0
+Reconciliation Status,PASSED
