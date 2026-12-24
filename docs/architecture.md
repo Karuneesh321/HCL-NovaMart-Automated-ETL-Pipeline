@@ -46,6 +46,31 @@ The pipeline stages run in this order:
    validation summary, count and revenue differences, reconciliation status,
    report paths, transformed count, status, timings, and errors.
 
+## Run logging and failure audit
+
+`src.monitoring.logger.configure_run_logging(run_id, log_dir)` installs a
+run-scoped JSONL audit sink at `reports/run_logs/etl_<run_id>.jsonl` by default.
+The optional `paths.run_logs` setting in the example config can override the
+directory. A context filter adds the active run ID to existing component log
+records without changing extraction, validation, transformation or
+reconciliation behavior.
+
+The orchestrator records pipeline start and finish plus start, completion and
+failure events for configuration, extraction, profiling, validation, reject
+persistence, quality reporting, reconciliation and transformation. Final
+records include UTC timestamps, duration, status and safe exception metadata.
+Exception text and traceback content are omitted from persistent audit events
+to avoid recording source values or credentials; the returned run result keeps
+the existing error detail for the caller.
+
+Audit directory/file errors degrade `audit_log_status` and populate
+`audit_log_error` in the run result. They do not fail ETL by themselves. The
+pipeline continues with available console logging; if file writing fails
+mid-run, already written JSONL records remain and the final record may be
+unavailable. `INC-10` coverage is maintained in
+`reports/testing/incident_coverage.csv` when the monitoring tests verify its
+requirements.
+
 Validation business rules live in `src/validation/validate.py`; orchestration
 does not duplicate them. The validation interface is described in
 `docs/validation_interface.md`.

@@ -1,10 +1,12 @@
 """Tests for NovaMart pipeline orchestration and run reporting."""
 
 import json
+from pathlib import Path
 
 import pandas as pd
 
 from src import main as pipeline
+from src.monitoring import logger as monitoring_logger
 from src.transformation import transform as transform_module
 from src.validation.validate import ValidationError
 
@@ -18,6 +20,7 @@ def _valid_config(tmp_path):
         path.write_text("id,value\n1,ok\n", encoding="utf-8")
         paths[name] = str(path)
     paths["rejected"] = str(tmp_path / "rejected")
+    paths["run_logs"] = str(tmp_path / "run_logs")
     config_path = tmp_path / "config.json"
     config_path.write_text(json.dumps({"paths": paths}), encoding="utf-8")
     return config_path, paths
@@ -88,6 +91,21 @@ def test_main_success_calls_existing_stages_and_returns_counts(monkeypatch, tmp_
     assert result["error"] is None
     assert result["integrations"] == {"validation": "completed", "database_loading": "pending_interface"}
     assert calls == ["profile", "transform"]
+    assert result["audit_log_status"] == "available"
+    assert Path(result["audit_log_path"]).exists()
+    events = [
+        json.loads(line)
+        for line in Path(result["audit_log_path"]).read_text(encoding="utf-8").splitlines()
+    ]
+    assert events[0]["event"] == "pipeline_started"
+    assert all(event["run_id"] == result["run_id"] for event in events)
+    assert {event.get("stage") for event in events if event["event"] == "stage_started"} >= {
+        "configuration", "extraction", "profiling", "validation", "transformation"
+    }
+    assert events[-1]["event"] == "pipeline_finished"
+    assert events[-1]["started_at"] == result["started_at"]
+    assert events[-1]["ended_at"] == result["ended_at"]
+    assert events[-1]["status"] == "success"
 
 
 def test_main_missing_source_returns_failed_status(tmp_path):
@@ -103,6 +121,15 @@ def test_main_missing_source_returns_failed_status(tmp_path):
     assert "stores" in result["error"]
     assert result["ended_at"] >= result["started_at"]
     assert result["transformed_record_count"] is None
+    events = [
+        json.loads(line)
+        for line in Path(result["audit_log_path"]).read_text(encoding="utf-8").splitlines()
+    ]
+    assert any(
+        event.get("stage") == "extraction" and event.get("event") == "stage_failed"
+        for event in events
+    )
+    assert events[-1]["status"] == "failed"
 
 
 def test_main_transformation_failure_is_reported(monkeypatch, tmp_path):
@@ -130,13 +157,37 @@ def test_main_transformation_failure_is_reported(monkeypatch, tmp_path):
     assert result["source_record_counts"]["sales"] == 1
     assert result["transformed_record_count"] is None
     assert "ValueError: transform failure for test" == result["error"]
+    events = [
+        json.loads(line)
+        for line in Path(result["audit_log_path"]).read_text(encoding="utf-8").splitlines()
+    ]
+    assert any(
+        event.get("stage") == "transformation" and event.get("event") == "stage_failed"
+        for event in events
+    )
+    assert any(
+        event.get("event") == "pipeline_finished" and event.get("status") == "failed"
+        for event in events
+    )
 
 
-def test_main_missing_config_returns_failed_status(tmp_path):
+def test_main_missing_config_returns_failed_status(monkeypatch, tmp_path):
+    monkeypatch.setattr(pipeline, "DEFAULT_RUN_LOG_DIR", tmp_path / "default_logs")
     result = pipeline.main(tmp_path / "missing.json")
 
     assert result["status"] == "failed"
     assert "configuration not found" in result["error"].lower()
+    assert result["audit_log_status"] == "available"
+
+
+def test_run_log_path_defaults_when_config_omits_optional_path(monkeypatch, tmp_path):
+    config_path, paths = _valid_config(tmp_path)
+    paths.pop("run_logs")
+    config_path.write_text(json.dumps({"paths": paths}), encoding="utf-8")
+    default_dir = tmp_path / "default_run_logs"
+    monkeypatch.setattr(pipeline, "DEFAULT_RUN_LOG_DIR", default_dir)
+
+    assert pipeline._configured_run_log_dir(config_path) == default_dir
 
 
 def test_validation_rejections_are_saved_and_only_valid_sales_are_transformed(monkeypatch, tmp_path):
@@ -313,3 +364,143 @@ def test_failed_reconciliation_is_not_passed_and_stops_transformation(monkeypatc
     assert result["reconciliation_report_path"] == "reconciliation.csv"
     assert "ReconciliationFailure" in result["error"]
     assert transformed == []
+
+
+def test_failed_run_then_successful_recovery_has_distinct_audit_files(monkeypatch, tmp_path):
+    config_path, _ = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
+    sources = {name: pd.DataFrame({"value": [1]}) for name in ("sales", "customers", "products", "stores")}
+    monkeypatch.setattr(pipeline, "extract_all_sources", lambda path: sources)
+    monkeypatch.setattr(pipeline, "generate_source_profile", lambda path, sources: pd.DataFrame())
+    monkeypatch.setattr(
+        pipeline,
+        "validate_data",
+        lambda source, run_id, config: (
+            source["sales"].copy(),
+            pd.DataFrame(columns=["rejection_reason", "run_id"]),
+            {"source_count": 1, "valid_count": 1, "rejected_count": 0,
+             "count_reconciliation_passed": True},
+        ),
+    )
+    transform_calls = []
+
+    def fail_once_then_recover(_sources):
+        transform_calls.append(True)
+        if len(transform_calls) == 1:
+            raise RuntimeError("first attempt failed")
+        return pd.DataFrame({"order_id": ["O1"]})
+
+    monkeypatch.setattr(pipeline, "transform_data", fail_once_then_recover)
+
+    failed = pipeline.main(config_path)
+    recovered = pipeline.main(config_path)
+
+    assert failed["status"] == "failed"
+    assert recovered["status"] == "success"
+    assert failed["run_id"] != recovered["run_id"]
+    assert failed["audit_log_path"] != recovered["audit_log_path"]
+    assert Path(failed["audit_log_path"]).exists()
+    assert Path(recovered["audit_log_path"]).exists()
+    failed_events = [
+        json.loads(line)
+        for line in Path(failed["audit_log_path"]).read_text(encoding="utf-8").splitlines()
+    ]
+    recovered_events = [
+        json.loads(line)
+        for line in Path(recovered["audit_log_path"]).read_text(encoding="utf-8").splitlines()
+    ]
+    assert failed_events[-1]["status"] == "failed"
+    assert recovered_events[-1]["status"] == "success"
+    assert all(event["run_id"] == failed["run_id"] for event in failed_events)
+    assert all(event["run_id"] == recovered["run_id"] for event in recovered_events)
+
+
+def test_logging_fallback_does_not_fail_pipeline(monkeypatch, tmp_path):
+    config_path, paths = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
+    blocked_path = Path(paths["run_logs"])
+    blocked_path.write_text("not a directory", encoding="utf-8")
+    sources = {name: pd.DataFrame({"value": [1]}) for name in ("sales", "customers", "products", "stores")}
+    monkeypatch.setattr(pipeline, "extract_all_sources", lambda path: sources)
+    monkeypatch.setattr(pipeline, "generate_source_profile", lambda path, sources: pd.DataFrame())
+    monkeypatch.setattr(
+        pipeline,
+        "validate_data",
+        lambda source, run_id, config: (
+            source["sales"].copy(),
+            pd.DataFrame(columns=["rejection_reason", "run_id"]),
+            {"source_count": 1, "valid_count": 1, "rejected_count": 0,
+             "count_reconciliation_passed": True},
+        ),
+    )
+    monkeypatch.setattr(pipeline, "transform_data", lambda _sources: pd.DataFrame({"order_id": ["O1"]}))
+
+    result = pipeline.main(config_path)
+
+    assert result["status"] == "success"
+    assert result["audit_log_status"] == "degraded"
+    assert result["audit_log_path"] is None
+    assert "FileExistsError" in result["audit_log_error"]
+
+
+def test_open_jsonl_write_failure_degrades_audit_without_failing_pipeline(
+    monkeypatch, tmp_path
+):
+    config_path, _ = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
+    sources = {
+        name: pd.DataFrame({"value": [1]})
+        for name in ("sales", "customers", "products", "stores")
+    }
+    monkeypatch.setattr(pipeline, "extract_all_sources", lambda path: sources)
+    monkeypatch.setattr(
+        pipeline, "generate_source_profile", lambda path, sources: pd.DataFrame()
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "validate_data",
+        lambda source, run_id, config: (
+            source["sales"].copy(),
+            pd.DataFrame(columns=["rejection_reason", "run_id"]),
+            {
+                "source_count": 1,
+                "valid_count": 1,
+                "rejected_count": 0,
+                "count_reconciliation_passed": True,
+            },
+        ),
+    )
+    monkeypatch.setattr(
+        pipeline, "transform_data", lambda _sources: pd.DataFrame({"order_id": ["O1"]})
+    )
+
+    original_emit = monitoring_logger._RunJsonFileHandler.emit
+
+    class FailingStream:
+        def write(self, _message):
+            raise OSError("synthetic disk write failure")
+
+        def flush(self):
+            pass
+
+        def close(self):
+            pass
+
+    def fail_after_open(handler, record):
+        if not handler._failed:
+            assert handler.stream is not None
+            handler.stream.close()
+            handler.stream = FailingStream()
+        original_emit(handler, record)
+
+    monkeypatch.setattr(
+        monitoring_logger._RunJsonFileHandler, "emit", fail_after_open
+    )
+
+    result = pipeline.main(config_path)
+
+    assert result["status"] == "success"
+    assert result["audit_log_status"] == "degraded"
+    assert Path(result["audit_log_path"]).exists()
+    assert "OSError" in result["audit_log_error"]
+    assert result["transformed_record_count"] == 1

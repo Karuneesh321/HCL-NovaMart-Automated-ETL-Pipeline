@@ -9,7 +9,8 @@
     "products": "data/raw/products.csv",
     "stores": "data/raw/stores.csv",
     "processed": "data/processed",
-    "rejected": "data/rejected"
+    "rejected": "data/rejected",
+    "run_logs": "reports/run_logs"
   },
   "database": {
     "host": "localhost",
