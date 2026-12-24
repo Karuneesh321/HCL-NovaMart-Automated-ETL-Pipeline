@@ -10,9 +10,15 @@ from src.loading.load import load_sales_data
 
 @pytest.fixture
 def db_engine():
-    if os.getenv("NOVAMART_RUN_MYSQL_TESTS") != "1":
-        pytest.skip("Set NOVAMART_RUN_MYSQL_TESTS=1 to opt in to isolated MySQL tests.")
+if os.getenv("NOVAMART_RUN_MYSQL_TESTS") != "1":
+    pytest.skip("Set NOVAMART_RUN_MYSQL_TESTS=1 to opt in to isolated MySQL tests.")
 
+database = os.getenv("NOVAMART_TEST_DB_NAME")
+if not database:
+    pytest.skip("Set NOVAMART_TEST_DB_NAME=novamart_etl_test_db to run MySQL tests.")
+
+if database != "novamart_etl_test_db":
+    pytest.fail("NOVAMART_TEST_DB_NAME must equal novamart_etl_test_db exactly.") main
     database = os.getenv("NOVAMART_TEST_DB_NAME")
     if not database:
         pytest.skip("Set NOVAMART_TEST_DB_NAME=novamart_etl_test_db to run MySQL tests.")
