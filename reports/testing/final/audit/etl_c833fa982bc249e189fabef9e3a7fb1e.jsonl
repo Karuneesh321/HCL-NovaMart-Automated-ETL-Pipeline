@@ -1,0 +1,33 @@
+{"timestamp": "2026-12-24T11:16:32.439232+00:00", "level": "INFO", "event": "pipeline_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "status": "running", "started_at": "2026-12-24T11:16:32.438597+00:00"}
+{"timestamp": "2026-12-24T11:16:32.439586+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "configuration", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.439739+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "configuration", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.439800+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "extraction", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.441527+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.442431+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.443127+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.444738+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.444810+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "extraction", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.444861+00:00", "level": "INFO", "event": "source_counts", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.444907+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "profiling", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.451193+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.451316+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "profiling", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.451373+00:00", "level": "INFO", "event": "profile_summary", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.451418+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "validation", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.464584+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.464744+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "validation", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.464810+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "rejection_persistence", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.465687+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "rejection_persistence", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.465757+00:00", "level": "INFO", "event": "validation_summary", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.465830+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "quality_scorecard", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.466883+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "quality_scorecard", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.466941+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "reconciliation", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.469043+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "reconciliation", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.469102+00:00", "level": "INFO", "event": "quality_reconciliation_summary", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "status": "PASSED"}
+{"timestamp": "2026-12-24T11:16:32.469168+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "transformation", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.486622+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.486733+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "transformation", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.486789+00:00", "level": "INFO", "event": "stage_started", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "database_loading", "status": "running"}
+{"timestamp": "2026-12-24T11:16:32.559205+00:00", "level": "INFO", "event": "component_log", "run_id": "c833fa982bc249e189fabef9e3a7fb1e"}
+{"timestamp": "2026-12-24T11:16:32.560561+00:00", "level": "INFO", "event": "stage_completed", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "stage": "database_loading", "status": "success"}
+{"timestamp": "2026-12-24T11:16:32.560638+00:00", "level": "INFO", "event": "database_loading_summary", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "status": "success", "database_loading_status": "completed", "loaded_row_count": 453}
+{"timestamp": "2026-12-24T11:16:32.560709+00:00", "level": "INFO", "event": "pipeline_finished", "run_id": "c833fa982bc249e189fabef9e3a7fb1e", "status": "success", "audit_log_status": "available", "database_loading_status": "completed", "loaded_row_count": 453, "started_at": "2026-12-24T11:16:32.438597+00:00", "ended_at": "2026-12-24T11:16:32.560686+00:00", "duration_seconds": 0.122}
