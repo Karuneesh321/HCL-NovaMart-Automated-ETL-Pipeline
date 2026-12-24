@@ -1,0 +1,11 @@
+Metric,Value
+Run ID,534458a5b4ad4724a83076038f73ac04
+Total Source Records,500
+Valid Records,453
+Rejected Records,47
+Duplicate Records,0
+Rows With Missing Mandatory Values,0
+Missing Mandatory Cells,0
+Data Quality Percentage,90.6
+Rejection Percentage,9.4
+Count Reconciliation Status,PASSED
