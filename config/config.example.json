@@ -1,3 +1,4 @@
+
 {
   "project": {
     "name": "NovaMart ETL Pipeline",
@@ -14,7 +15,7 @@
   "database": {
     "host": "localhost",
     "port": 3306,
-    "database": "NovaMart_ETL_DB",
+    "database": "novamart_etl_db",
     "user": "YOUR_MYSQL_USERNAME",
     "password_env": "DB_PASSWORD"
   },
