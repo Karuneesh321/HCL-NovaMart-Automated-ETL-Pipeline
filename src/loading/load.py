@@ -59,7 +59,10 @@ def load_sales_data(
                 autoload_with=connection
             )
 
-            insert_statement = mysql_insert(sales_table).values(records)
+            # Keep the statement parameterized and pass each chunk separately.
+            # MySQL's dialect-specific ON DUPLICATE KEY UPDATE is supported by
+            # MySQL and MariaDB and works with SQLAlchemy executemany batches.
+            insert_statement = mysql_insert(sales_table)
 
             update_values = {
                 column: insert_statement.inserted[column]
@@ -72,10 +75,7 @@ def load_sales_data(
             )
 
             for start in range(0, len(records), 1000):
-                connection.execute(
-                    upsert_statement,
-                    records[start:start + 1000]
-                )
+                connection.execute(upsert_statement, records[start:start + 1000])
 
         LOGGER.info(
             "Successfully loaded or updated %d sales records.",
