@@ -1,0 +1,102 @@
+category,test_module,test_name,execution_seconds,status
+Validation Unit Testing,tests.test_validation,test_valid_record,0.022,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[order_id-None-MISSING_ORDER_ID],0.012,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[order_id--MISSING_ORDER_ID],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[quantity-three-INVALID_QUANTITY],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[quantity-0-INVALID_QUANTITY],0.010,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[quantity--2-INVALID_QUANTITY],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[quantity-1.5-INVALID_QUANTITY],0.010,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[quantity-inf-INVALID_QUANTITY],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[unit_price-0-INVALID_UNIT_PRICE],0.012,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[unit_price--100-INVALID_UNIT_PRICE],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[unit_price-abc-INVALID_UNIT_PRICE],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[discount--10-INVALID_DISCOUNT],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[discount-201-DISCOUNT_EXCEEDS_GROSS],0.010,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[discount-None-MISSING_DISCOUNT],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[order_date-invalid-INVALID_ORDER_DATE],0.012,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[order_date-2025-02-30-INVALID_ORDER_DATE],0.010,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[customer_id-UNKNOWN-UNKNOWN_CUSTOMER],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[product_id-UNKNOWN-UNKNOWN_PRODUCT],0.012,PASS
+Validation Unit Testing,tests.test_validation,test_invalid_sales_values[store_id-UNKNOWN-UNKNOWN_STORE],0.011,PASS
+Validation Unit Testing,tests.test_validation,test_duplicate_orders,0.011,PASS
+Validation Unit Testing,tests.test_validation,test_inactive_product,0.011,PASS
+Validation Unit Testing,tests.test_validation,test_missing_required_column,0.001,PASS
+Validation Unit Testing,tests.test_validation,test_empty_sales_file,0.001,PASS
+Validation Unit Testing,tests.test_validation,test_missing_dataset,0.001,PASS
+Validation Unit Testing,tests.test_validation,test_duplicate_master_key,0.002,PASS
+Validation Unit Testing,tests.test_validation,test_multiple_rejection_reasons,0.011,PASS
+Validation Unit Testing,tests.test_validation,test_run_id_tracking,0.011,PASS
+Validation Unit Testing,tests.test_validation,test_count_reconciliation,0.010,PASS
+Validation Unit Testing,tests.test_validation,test_source_not_modified,0.012,PASS
+Validation Unit Testing,tests.test_validation,test_discount_equal_to_gross,0.011,PASS
+Validation Unit Testing,tests.test_validation,test_repeatable_validation,0.020,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC01_missing_discount_column,0.011,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC02_wrong_quantity_datatype,0.027,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC03_duplicate_delivery,0.032,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC04_broken_product_reference,0.015,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC07_sales_total_verification,0.044,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC08_invalid_date,0.016,PASS
+Incident Simulation,tests.test_validation_incidents,test_INC09_empty_input,0.003,PASS
+Incident Simulation,tests.test_validation_incidents,test_recovery_after_schema_correction,0.014,PASS
+Incident Simulation,tests.test_validation_incidents,test_repeat_batch_validation,0.027,PASS
+Incident Simulation,tests.test_validation_incidents,test_validated_referential_integrity,0.014,PASS
+Full Regression Testing,tests.test_extract,test_extract_data_reads_csv,0.008,PASS
+Full Regression Testing,tests.test_extract,test_extract_data_missing_file_raises,0.001,PASS
+Full Regression Testing,tests.test_extract,test_extract_data_empty_or_unreadable_csv_raises[],0.001,PASS
+Full Regression Testing,tests.test_extract,test_extract_data_empty_or_unreadable_csv_raises[\n],0.001,PASS
+Full Regression Testing,tests.test_extract,"test_extract_data_empty_or_unreadable_csv_raises[""unfinished\n]",0.001,PASS
+Full Regression Testing,tests.test_extract,test_extract_all_sources_uses_config_and_logs_each_result,0.004,PASS
+Full Regression Testing,tests.test_extract,test_profile_dataframe_reports_metrics_and_sample,0.002,PASS
+Full Regression Testing,tests.test_extract,test_generate_source_profile_writes_consolidated_report,0.010,PASS
+Full Regression Testing,tests.test_main,test_main_success_calls_existing_stages_and_returns_counts,0.003,PASS
+Full Regression Testing,tests.test_main,test_main_missing_source_returns_failed_status,0.004,PASS
+Full Regression Testing,tests.test_main,test_main_transformation_failure_is_reported,0.002,PASS
+Full Regression Testing,tests.test_main,test_main_missing_config_returns_failed_status,0.002,PASS
+Full Regression Testing,tests.test_transform,test_standardize_columns_lowercases_and_replaces_separators,0.000,PASS
+Full Regression Testing,tests.test_transform,test_clean_text_columns_trims_and_standardizes_city_and_category_only,0.001,PASS
+Full Regression Testing,tests.test_transform,test_convert_data_types_converts_dates_and_sales_numbers,0.002,PASS
+Full Regression Testing,tests.test_transform,test_calculate_sales_amounts_rounds_to_two_decimals,0.001,PASS
+Full Regression Testing,tests.test_transform,test_enrich_sales_data_joins_masters_and_preserves_unmatched_keys,0.012,PASS
+Full Regression Testing,tests.test_transform,test_enrich_sales_data_rejects_duplicate_master_keys,0.002,PASS
+Full Regression Testing,tests.test_transform,test_transform_data_runs_workflow_and_writes_all_sales,0.014,PASS
+Full Regression Testing,tests.test_validation,test_valid_record,0.011,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[order_id-None-MISSING_ORDER_ID],0.012,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[order_id--MISSING_ORDER_ID],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[quantity-three-INVALID_QUANTITY],0.011,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[quantity-0-INVALID_QUANTITY],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[quantity--2-INVALID_QUANTITY],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[quantity-1.5-INVALID_QUANTITY],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[quantity-inf-INVALID_QUANTITY],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[unit_price-0-INVALID_UNIT_PRICE],0.011,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[unit_price--100-INVALID_UNIT_PRICE],0.011,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[unit_price-abc-INVALID_UNIT_PRICE],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[discount--10-INVALID_DISCOUNT],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[discount-201-DISCOUNT_EXCEEDS_GROSS],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[discount-None-MISSING_DISCOUNT],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[order_date-invalid-INVALID_ORDER_DATE],0.011,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[order_date-2025-02-30-INVALID_ORDER_DATE],0.011,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[customer_id-UNKNOWN-UNKNOWN_CUSTOMER],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[product_id-UNKNOWN-UNKNOWN_PRODUCT],0.010,PASS
+Full Regression Testing,tests.test_validation,test_invalid_sales_values[store_id-UNKNOWN-UNKNOWN_STORE],0.011,PASS
+Full Regression Testing,tests.test_validation,test_duplicate_orders,0.010,PASS
+Full Regression Testing,tests.test_validation,test_inactive_product,0.010,PASS
+Full Regression Testing,tests.test_validation,test_missing_required_column,0.001,PASS
+Full Regression Testing,tests.test_validation,test_empty_sales_file,0.001,PASS
+Full Regression Testing,tests.test_validation,test_missing_dataset,0.001,PASS
+Full Regression Testing,tests.test_validation,test_duplicate_master_key,0.002,PASS
+Full Regression Testing,tests.test_validation,test_multiple_rejection_reasons,0.010,PASS
+Full Regression Testing,tests.test_validation,test_run_id_tracking,0.010,PASS
+Full Regression Testing,tests.test_validation,test_count_reconciliation,0.010,PASS
+Full Regression Testing,tests.test_validation,test_source_not_modified,0.011,PASS
+Full Regression Testing,tests.test_validation,test_discount_equal_to_gross,0.010,PASS
+Full Regression Testing,tests.test_validation,test_repeatable_validation,0.021,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC01_missing_discount_column,0.004,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC02_wrong_quantity_datatype,0.015,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC03_duplicate_delivery,0.027,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC04_broken_product_reference,0.015,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC07_sales_total_verification,0.033,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC08_invalid_date,0.014,PASS
+Full Regression Testing,tests.test_validation_incidents,test_INC09_empty_input,0.003,PASS
+Full Regression Testing,tests.test_validation_incidents,test_recovery_after_schema_correction,0.014,PASS
+Full Regression Testing,tests.test_validation_incidents,test_repeat_batch_validation,0.028,PASS
+Full Regression Testing,tests.test_validation_incidents,test_validated_referential_integrity,0.015,PASS
