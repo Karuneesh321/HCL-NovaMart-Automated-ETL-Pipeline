@@ -1,6 +1,6 @@
 defect_id,severity,module,description,expected_result,actual_result,status,owner
 DB-QA-01,Medium,Database Schema,Hardcoded database selection,Schema reusable in isolated databases,Unknown database error,OPEN,Prajana
-DB-QA-02,High,Database Loader,Same-batch rerun failure,Successful rerun without duplicates,DatabaseError,OPEN,Prajana
-DB-QA-03,High,Database Loader,Incremental mixed batch failure,Insert new records without duplicating existing records,DatabaseError,OPEN,Prajana
+DB-QA-02,High,Database Loader,Same-batch rerun failure,Successful rerun without duplicates,DatabaseError,CLOSED - RETEST PASSED,Prajana
+DB-QA-03,High,Database Loader,Incremental mixed batch failure,Insert new records without duplicating existing records,DatabaseError,CLOSED - RETEST PASSED,Prajana
 DB-QA-04,High,Database Schema,Required additional tables absent,All required project tables available,Only sales table implemented,OPEN,Prajana
 DB-QA-05,Medium,SQL Reporting,Reporting queries absent,Executable reporting and integrity queries,Empty reporting SQL file,OPEN,Prajana

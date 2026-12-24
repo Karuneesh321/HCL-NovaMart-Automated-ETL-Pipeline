@@ -82,3 +82,21 @@ Complete ETL orchestration recovery remains pending.
 Initial loading, revenue reconciliation and transaction
 rollback are verified. Safe rerun and incremental
 loading defects must be resolved before final acceptance.
+
+## Corrected Loader Regression Results
+
+- DB-05 Safe same-batch rerun: PASS
+- DB-07 Incremental mixed batch: PASS
+- DB-10 Incremental batch rerun: PASS
+- DB-09 Baseline restoration: PASS
+- Original records: 453
+- Incremental records: 454
+- Repeated incremental records: 454
+- Restored records: 453
+- Restored revenue: INR 3110766.94
+
+DB-QA-02 and DB-QA-03 are closed following
+successful independent MySQL regression testing.
+
+Complete pipeline recovery and persistent audit
+logging verification remain pending.
