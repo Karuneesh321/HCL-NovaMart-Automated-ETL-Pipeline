@@ -11,6 +11,11 @@ from pathlib import Path
 from typing import Any
 
 from src.extraction.extract import extract_all_sources, generate_source_profile
+from src.quality.scorecard import generate_quality_reports
+from src.reconciliation.validation_reconciliation import (
+    reconcile_validation,
+    write_reconciliation_report,
+)
 from src.transformation.transform import OUTPUT_PATH, transform_data
 from src.validation.validate import ValidationError, validate_data
 
@@ -20,6 +25,10 @@ DEFAULT_CONFIG = PROJECT_ROOT / "config" / "config.json"
 EXAMPLE_CONFIG = PROJECT_ROOT / "config" / "config.example.json"
 LOGGER = logging.getLogger("novamart.pipeline")
 REQUIRED_SOURCE_PATHS = ("sales", "customers", "products", "stores")
+
+
+class ReconciliationFailure(RuntimeError):
+    """Raised when current-run validation output does not reconcile."""
 
 
 class _JsonLogFormatter(logging.Formatter):
@@ -100,6 +109,11 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
     validation_summary: dict[str, Any] | None = None
     validation_status = "not_run"
     rejected_output_path: str | None = None
+    quality_report_paths: dict[str, str] = {}
+    reconciliation_report_path: str | None = None
+    count_difference: int | None = None
+    revenue_difference: float | None = None
+    reconciliation_status: str | None = None
     transformed_count: int | None = None
     status = "success"
     error: str | None = None
@@ -166,6 +180,38 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
                 f"rejected={rejected_sales_count}"
             )
 
+        quality_report_paths = generate_quality_reports(validation_summary)
+        reconciliation = reconcile_validation(
+            sources["sales"], valid_df, rejected_df, validation_summary
+        )
+        count_difference = int(reconciliation["count_difference"])
+        revenue_difference = reconciliation["revenue_difference"]
+        reconciliation_status = str(reconciliation["reconciliation_status"])
+        reconciliation_report_path = write_reconciliation_report(reconciliation)
+        reconciliation_details = {
+            "run_id": run_id,
+            "count_difference": count_difference,
+            "revenue_difference": revenue_difference,
+            "reconciliation_status": reconciliation_status,
+            "quality_report_paths": quality_report_paths,
+            "reconciliation_report_path": reconciliation_report_path,
+            "missing_orders": reconciliation["missing_orders"],
+            "unexpected_orders": reconciliation["unexpected_orders"],
+            "duplicate_valid_orders": reconciliation["duplicate_valid_orders"],
+        }
+        LOGGER.info(
+            "Quality scorecard and reconciliation reports generated",
+            extra={"event": "quality_reconciliation_completed", "run_id": run_id,
+                   "status": reconciliation_status, "details": reconciliation_details},
+        )
+        if reconciliation_status != "PASSED":
+            raise ReconciliationFailure(
+                "Validation reconciliation did not pass: "
+                f"count_difference={count_difference}, "
+                f"revenue_difference={revenue_difference}, "
+                f"status={reconciliation_status}"
+            )
+
         validated_sources = {**sources, "sales": valid_df}
         transformed = transform_data(validated_sources)
         transformed_count = int(len(transformed))
@@ -183,6 +229,18 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
             "Pipeline stopped by structural validation failure",
             extra={"event": "validation_failed", "run_id": run_id,
                    "status": status, "details": {"error": error}},
+        )
+    except ReconciliationFailure as exc:
+        status = "failed"
+        error = f"ReconciliationFailure: {exc}"
+        LOGGER.error(
+            "Pipeline stopped because validation reconciliation failed",
+            extra={"event": "reconciliation_failed", "run_id": run_id,
+                   "status": "REVIEW REQUIRED",
+                   "details": {"error": error,
+                               "count_difference": count_difference,
+                               "revenue_difference": revenue_difference,
+                               "reconciliation_report_path": reconciliation_report_path}},
         )
     except Exception as exc:  # orchestration boundary: return inspectable failure state
         status = "failed"
@@ -208,6 +266,11 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         "rejected_count": rejected_sales_count,
         "validation_summary": validation_summary,
         "rejected_output_path": rejected_output_path,
+        "count_difference": count_difference,
+        "revenue_difference": revenue_difference,
+        "reconciliation_status": reconciliation_status,
+        "quality_report_paths": quality_report_paths,
+        "reconciliation_report_path": reconciliation_report_path,
         "transformed_record_count": transformed_count,
         "output_path": output_path if transformed_count is not None else None,
         "integrations": {
@@ -227,6 +290,11 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
                    "rejected_count": rejected_sales_count,
                    "validation_summary": validation_summary,
                    "rejected_output_path": rejected_output_path,
+                   "count_difference": count_difference,
+                   "revenue_difference": revenue_difference,
+                   "reconciliation_status": reconciliation_status,
+                   "quality_report_paths": quality_report_paths,
+                   "reconciliation_report_path": reconciliation_report_path,
                    "transformed_record_count": transformed_count,
                }},
     )
@@ -234,7 +302,7 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         f"Pipeline {status}: run_id={run_id}, duration={duration_seconds:.3f}s, "
         f"sources={source_counts}, source_sales={source_sales_count}, "
         f"valid={valid_sales_count}, rejected={rejected_sales_count}, "
-        f"transformed={transformed_count}"
+        f"reconciliation={reconciliation_status}, transformed={transformed_count}"
     )
     return result
 

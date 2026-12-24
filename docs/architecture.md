@@ -23,14 +23,28 @@ The pipeline stages run in this order:
    `data/rejected/rejected_sales_<run_id>.csv`, retaining `run_id` and
    `rejection_reason`. Source, valid, and rejected counts are logged and
    reconciled before transformation.
-4. **Transform** — orchestration passes `{**sources, "sales": valid_df}` to
+4. **Quality scorecard** — `src.quality.scorecard.build_quality_scorecard()`
+   uses the current validation summary to retain the existing quality,
+   rejection, missing-value, duplicate, count-status, and rule-level metrics.
+   Reports are written to `reports/quality_scorecard/quality_scorecard.csv`
+   and `reports/quality_scorecard/quality_rule_breakdown.csv`.
+5. **Reconciliation** — `src.reconciliation.validation_reconciliation.reconcile_validation()`
+   compares the same run's source, valid, and rejected sales frames. It
+   reconciles order ID occurrences, missing/unexpected orders, valid duplicate
+   IDs, validation summary counts, and net sales. Net sales follow the project
+   definition `quantity * unit_price - discount`, with discount treated as a
+   monetary amount and amounts rounded to two decimal places. The report is
+   written to `reports/reconciliation/validation_reconciliation.csv`.
+   Reconciliation status is `PASSED` only when all checks pass; otherwise the
+   pipeline stops before transformation and reports `REVIEW REQUIRED`.
+6. **Transform** — orchestration passes `{**sources, "sales": valid_df}` to
    `src.transformation.transform.transform_data()`. Customer, product, and
    store frames are preserved. Even when no sales rows pass validation, the
    empty valid sales frame is passed through the transform stage.
    Transformed output is written to `data/processed/transformed_sales.csv`.
-5. **Report** — the final run result reports source counts, validation summary,
-   valid/rejected counts, rejected output path, transformed count, status,
-   timings, and errors.
+7. **Report** — the final run result includes source/valid/rejected counts,
+   validation summary, count and revenue differences, reconciliation status,
+   report paths, transformed count, status, timings, and errors.
 
 Validation business rules live in `src/validation/validate.py`; orchestration
 does not duplicate them. The validation interface is described in
@@ -63,6 +77,13 @@ extract_all_sources() ---> generate_source_profile(sources)
 validate_data(sources, run_id, config)
       |                      |
       |                      +--> data/rejected/rejected_sales_<run_id>.csv
+      v
+build_quality_scorecard(validation_summary)
+      |                      |
+      |                      +--> reports/quality_scorecard/*.csv
+reconcile_validation(source, valid, rejected, validation_summary)
+      |                      |
+      |                      +--> reports/reconciliation/validation_reconciliation.csv
       v
 transform_data({**sources, "sales": valid_df})
       |

@@ -23,8 +23,37 @@ def _valid_config(tmp_path):
     return config_path, paths
 
 
+def _mock_quality_stages(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        pipeline,
+        "generate_quality_reports",
+        lambda summary: {
+            "quality_scorecard": str(tmp_path / "quality_scorecard.csv"),
+            "quality_rule_breakdown": str(tmp_path / "quality_rule_breakdown.csv"),
+        },
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "reconcile_validation",
+        lambda source, valid, rejected, summary: {
+            "count_difference": len(source) - len(valid) - len(rejected),
+            "revenue_difference": 0.0,
+            "reconciliation_status": "PASSED",
+            "missing_orders": 0,
+            "unexpected_orders": 0,
+            "duplicate_valid_orders": 0,
+        },
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "write_reconciliation_report",
+        lambda reconciliation: str(tmp_path / "validation_reconciliation.csv"),
+    )
+
+
 def test_main_success_calls_existing_stages_and_returns_counts(monkeypatch, tmp_path):
     config_path, _ = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
     sources = {name: pd.DataFrame({"value": [1, 2]}) for name in ("sales", "customers", "products", "stores")}
     calls = []
     monkeypatch.setattr(pipeline, "extract_all_sources", lambda path: sources)
@@ -49,6 +78,11 @@ def test_main_success_calls_existing_stages_and_returns_counts(monkeypatch, tmp_
     assert result["valid_count"] == 2
     assert result["rejected_count"] == 0
     assert result["validation_summary"]["count_reconciliation_passed"]
+    assert result["reconciliation_status"] == "PASSED"
+    assert result["count_difference"] == 0
+    assert result["revenue_difference"] == 0
+    assert result["quality_report_paths"]["quality_scorecard"].endswith("quality_scorecard.csv")
+    assert result["reconciliation_report_path"].endswith("validation_reconciliation.csv")
     assert result["rejected_output_path"].endswith(f"rejected_sales_{result['run_id']}.csv")
     assert result["transformed_record_count"] == 3
     assert result["error"] is None
@@ -73,6 +107,7 @@ def test_main_missing_source_returns_failed_status(tmp_path):
 
 def test_main_transformation_failure_is_reported(monkeypatch, tmp_path):
     config_path, _ = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
     sources = {name: pd.DataFrame({"value": [1]}) for name in ("sales", "customers", "products", "stores")}
     monkeypatch.setattr(pipeline, "extract_all_sources", lambda path: sources)
     monkeypatch.setattr(pipeline, "generate_source_profile", lambda path, sources: pd.DataFrame())
@@ -106,6 +141,7 @@ def test_main_missing_config_returns_failed_status(tmp_path):
 
 def test_validation_rejections_are_saved_and_only_valid_sales_are_transformed(monkeypatch, tmp_path):
     config_path, _ = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
     sales = pd.DataFrame({"order_id": ["O1", "O2", "O3"]})
     sources = {
         "sales": sales,
@@ -183,6 +219,7 @@ def test_validation_error_stops_pipeline_before_transformation(monkeypatch, tmp_
 
 def test_empty_valid_sales_are_passed_to_transformation(monkeypatch, tmp_path):
     config_path, _ = _valid_config(tmp_path)
+    _mock_quality_stages(monkeypatch, tmp_path)
     sales = pd.DataFrame({
         "order_id": ["O1"], "order_date": ["2025-01-01"],
         "customer_id": ["C1"], "product_id": ["P1"],
@@ -237,4 +274,42 @@ def test_validation_count_mismatch_stops_transformation(monkeypatch, tmp_path):
 
     assert result["status"] == "failed"
     assert "count reconciliation failed" in result["error"].lower()
+    assert transformed == []
+
+
+def test_failed_reconciliation_is_not_passed_and_stops_transformation(monkeypatch, tmp_path):
+    config_path, _ = _valid_config(tmp_path)
+    sources = {name: pd.DataFrame({"value": [1]}) for name in ("sales", "customers", "products", "stores")}
+    monkeypatch.setattr(pipeline, "extract_all_sources", lambda path: sources)
+    monkeypatch.setattr(pipeline, "generate_source_profile", lambda path, sources: pd.DataFrame())
+    monkeypatch.setattr(
+        pipeline,
+        "validate_data",
+        lambda source, run_id, config: (
+            source["sales"].copy(),
+            pd.DataFrame(columns=["rejection_reason", "run_id"]),
+            {"run_id": run_id, "source_count": 1, "valid_count": 1, "rejected_count": 0,
+             "duplicate_count": 0, "missing_mandatory_count": 0, "missing_mandatory_cells": 0,
+             "rule_counts": {}},
+        ),
+    )
+    monkeypatch.setattr(pipeline, "generate_quality_reports", lambda summary: {"quality_scorecard": "score.csv", "quality_rule_breakdown": "rules.csv"})
+    monkeypatch.setattr(
+        pipeline,
+        "reconcile_validation",
+        lambda *args: {"count_difference": 0, "revenue_difference": 15.25,
+                       "reconciliation_status": "REVIEW REQUIRED", "missing_orders": 1,
+                       "unexpected_orders": 0, "duplicate_valid_orders": 0},
+    )
+    monkeypatch.setattr(pipeline, "write_reconciliation_report", lambda reconciliation: "reconciliation.csv")
+    transformed = []
+    monkeypatch.setattr(pipeline, "transform_data", lambda frames: transformed.append(frames))
+
+    result = pipeline.main(config_path)
+
+    assert result["status"] == "failed"
+    assert result["reconciliation_status"] == "REVIEW REQUIRED"
+    assert result["revenue_difference"] == 15.25
+    assert result["reconciliation_report_path"] == "reconciliation.csv"
+    assert "ReconciliationFailure" in result["error"]
     assert transformed == []
