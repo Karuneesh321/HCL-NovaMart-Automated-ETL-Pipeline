@@ -21,4 +21,4 @@ CREATE TABLE IF NOT EXISTS sales (
     store_name VARCHAR(150),
     region VARCHAR(50),
     store_matched BOOLEAN
-);
+) ENGINE=InnoDB;

@@ -1,11 +1,12 @@
 
-"""Load transformed NovaMart sales data into MySQL."""
+"""Load transformed NovaMart sales data into MySQL safely."""
 
 import logging
 import re
 
 import pandas as pd
-from sqlalchemy import text, bindparam
+from sqlalchemy import MetaData, Table
+from sqlalchemy.dialects.mysql import insert as mysql_insert
 from sqlalchemy.engine import Engine
 
 LOGGER = logging.getLogger(__name__)
@@ -24,7 +25,7 @@ def load_sales_data(
     engine: Engine,
     table_name: str = "sales"
 ) -> int:
-    """Load sales data safely, replacing existing matching order IDs."""
+    """Insert new orders and update existing orders atomically."""
 
     if dataframe.empty:
         LOGGER.warning("No sales records available for loading.")
@@ -47,35 +48,42 @@ def load_sales_data(
     if sales_data["order_id"].duplicated().any():
         raise ValueError("Duplicate order_id values found in input data.")
 
-    order_ids = sales_data["order_id"].tolist()
+    records = sales_data.to_dict(orient="records")
 
     try:
         with engine.begin() as connection:
-            delete_query = text(
-                f"DELETE FROM `{table_name}` WHERE order_id IN :order_ids"
-            ).bindparams(bindparam("order_ids", expanding=True))
-
-            connection.execute(
-                delete_query,
-                {"order_ids": order_ids}
+            metadata = MetaData()
+            sales_table = Table(
+                table_name,
+                metadata,
+                autoload_with=connection
             )
 
-            sales_data.to_sql(
-                name=table_name,
-                con=connection,
-                if_exists="append",
-                index=False,
-                chunksize=1000,
-                method="multi"
+            insert_statement = mysql_insert(sales_table).values(records)
+
+            update_values = {
+                column: insert_statement.inserted[column]
+                for column in REQUIRED_COLUMNS
+                if column != "order_id"
+            }
+
+            upsert_statement = insert_statement.on_duplicate_key_update(
+                **update_values
             )
 
-        loaded_count = len(sales_data)
+            for start in range(0, len(records), 1000):
+                connection.execute(
+                    upsert_statement,
+                    records[start:start + 1000]
+                )
+
         LOGGER.info(
-            "Successfully loaded or replaced %d sales records.",
-            loaded_count
+            "Successfully loaded or updated %d sales records.",
+            len(records)
         )
-        return loaded_count
+        return len(records)
 
     except Exception:
         LOGGER.exception("Failed to load sales data into MySQL.")
         raise
+
