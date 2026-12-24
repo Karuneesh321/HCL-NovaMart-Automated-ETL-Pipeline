@@ -100,3 +100,19 @@ successful independent MySQL regression testing.
 
 Complete pipeline recovery and persistent audit
 logging verification remain pending.
+
+## Final Database Loader Regression
+
+Tested commit: 0ffa42d
+
+- DB-05 Safe same-batch rerun: PASS
+- DB-07 Incremental loading: PASS
+- DB-08 Multi-chunk transaction rollback: PASS
+- Total tests: 3
+- Passed: 3
+- Failed: 0
+- Skipped: 0
+- Execution time: 0.87 seconds
+
+Corrected database loader regression is complete.
+Full pipeline recovery remains pending integration.
