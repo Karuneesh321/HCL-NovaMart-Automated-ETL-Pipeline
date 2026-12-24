@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.database.connection import get_db_connection
 from src.extraction.extract import extract_all_sources, generate_source_profile
 from src.monitoring.logger import (
     RunLogSession,
@@ -16,6 +17,7 @@ from src.monitoring.logger import (
     log_stage,
     safe_exception_fields,
 )
+from src.loading.load import load_sales_data
 from src.quality.scorecard import generate_quality_reports
 from src.reconciliation.validation_reconciliation import (
     reconcile_validation,
@@ -35,6 +37,10 @@ REQUIRED_SOURCE_PATHS = ("sales", "customers", "products", "stores")
 
 class ReconciliationFailure(RuntimeError):
     """Raised when current-run validation output does not reconcile."""
+
+
+class DatabaseLoadingFailure(RuntimeError):
+    """Raised when database loading or engine cleanup fails."""
 
 
 def load_config(config_path: str | Path | None = None) -> dict[str, Any]:
@@ -125,6 +131,9 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
     revenue_difference: float | None = None
     reconciliation_status: str | None = None
     transformed_count: int | None = None
+    database_loading_status = "not_run"
+    database_loaded_count: int | None = None
+    database_loading_error: str | None = None
     status = "success"
     error: str | None = None
     failure: BaseException | None = None
@@ -231,6 +240,45 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         with log_stage(LOGGER, run_id, "transformation"):
             transformed = transform_data(validated_sources)
             transformed_count = int(len(transformed))
+
+        database_loading_status = "running"
+        engine = None
+        try:
+            with log_stage(LOGGER, run_id, "database_loading"):
+                engine = get_db_connection()
+                try:
+                    database_loaded_count = load_sales_data(transformed, engine)
+                finally:
+                    if engine is not None:
+                        engine.dispose()
+            database_loading_status = "completed"
+            LOGGER.info(
+                "Database loading completed",
+                extra={
+                    "event": "database_loading_summary",
+                    "run_id": run_id,
+                    "status": "success",
+                    "database_loading_status": database_loading_status,
+                    "loaded_row_count": database_loaded_count,
+                },
+            )
+        except Exception as exc:
+            database_loading_status = "failed"
+            database_loading_error = type(exc).__name__
+            LOGGER.error(
+                "Database loading failed",
+                extra={
+                    "event": "database_loading_summary",
+                    "run_id": run_id,
+                    "status": "failed",
+                    "database_loading_status": database_loading_status,
+                    "loaded_row_count": database_loaded_count,
+                    **safe_exception_fields(exc),
+                },
+            )
+            raise DatabaseLoadingFailure(
+                f"Database loading failed ({database_loading_error})."
+            ) from exc
     except Exception as exc:
         status = "failed"
         failure = exc
@@ -255,6 +303,8 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
                "duration_seconds": duration_seconds,
                "audit_log_status": audit.audit_log_status,
                "audit_log_path": str(audit.log_path) if audit.log_path else None,
+               "database_loading_status": database_loading_status,
+               "loaded_row_count": database_loaded_count,
                "details": {
                    "source_record_counts": source_counts,
                    "source_count": source_sales_count,
@@ -286,10 +336,13 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         "quality_report_paths": quality_report_paths,
         "reconciliation_report_path": reconciliation_report_path,
         "transformed_record_count": transformed_count,
+        "database_loading_status": database_loading_status,
+        "database_loaded_count": database_loaded_count,
+        "database_loading_error": database_loading_error,
         "output_path": output_path if transformed_count is not None else None,
         "integrations": {
             "validation": validation_status,
-            "database_loading": "pending_interface",
+            "database_loading": database_loading_status,
         },
         "audit_log_status": audit.audit_log_status,
         "audit_log_path": str(audit.log_path) if audit.log_path else None,
@@ -301,6 +354,7 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         f"sources={source_counts}, source_sales={source_sales_count}, "
         f"valid={valid_sales_count}, rejected={rejected_sales_count}, "
         f"reconciliation={reconciliation_status}, transformed={transformed_count}, "
+        f"database_loading={database_loading_status}, loaded={database_loaded_count}, "
         f"audit_log={audit.audit_log_status}"
     )
     return result

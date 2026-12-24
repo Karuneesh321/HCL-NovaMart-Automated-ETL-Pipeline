@@ -61,12 +61,13 @@ class SafeAuditJsonFormatter(logging.Formatter):
         "pipeline_started", "pipeline_failed", "pipeline_finished",
         "stage_started", "stage_completed", "stage_failed",
         "source_counts", "profile_summary", "validation_summary",
-        "quality_reconciliation_summary", "component_log",
+        "quality_reconciliation_summary", "database_loading_summary",
+        "component_log",
     }
     STAGES = {
         "configuration", "extraction", "profiling", "validation",
         "rejection_persistence", "quality_scorecard", "reconciliation",
-        "transformation",
+        "transformation", "database_loading",
     }
     STATUSES = {"running", "success", "failed", "PASSED", "REVIEW REQUIRED"}
 
@@ -91,6 +92,14 @@ class SafeAuditJsonFormatter(logging.Formatter):
         audit_status = getattr(record, "audit_log_status", None)
         if audit_status in {"available", "degraded"}:
             payload["audit_log_status"] = audit_status
+        database_status = getattr(record, "database_loading_status", None)
+        if isinstance(database_status, str) and database_status in {
+            "not_run", "running", "completed", "failed"
+        }:
+            payload["database_loading_status"] = database_status
+        loaded_count = getattr(record, "loaded_row_count", None)
+        if isinstance(loaded_count, int) and not isinstance(loaded_count, bool) and loaded_count >= 0:
+            payload["loaded_row_count"] = loaded_count
         for field in ("started_at", "ended_at"):
             value = getattr(record, field, None)
             if isinstance(value, str):
