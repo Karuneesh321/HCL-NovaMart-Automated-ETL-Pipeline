@@ -1,4 +1,3 @@
-
 import os
 
 import pandas as pd
@@ -7,6 +6,7 @@ from sqlalchemy import create_engine, event, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.engine import URL
 from src.loading.load import load_sales_data
+
 
 @pytest.fixture
 def db_engine():
