@@ -1,4 +1,4 @@
-"""Orchestrate the implemented NovaMart extraction, profiling, and transform stages."""
+"""Orchestrate NovaMart extraction, profiling, validation, and transformation."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from typing import Any
 
 from src.extraction.extract import extract_all_sources, generate_source_profile
 from src.transformation.transform import OUTPUT_PATH, transform_data
+from src.validation.validate import ValidationError, validate_data
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -76,19 +77,29 @@ def load_config(config_path: str | Path | None = None) -> dict[str, Any]:
     return config
 
 
-def main(config_path: str | Path | None = None) -> dict[str, Any]:
-    """Run extraction, source profiling, and transformation once.
+def _resolve_project_path(value: str | Path) -> Path:
+    """Resolve configured relative paths against the repository root."""
+    path = Path(value)
+    return path if path.is_absolute() else PROJECT_ROOT / path
 
-    Returns a result dictionary with run identifiers, UTC timestamps, duration,
-    counts, output path, and status/error details. Exceptions are logged and
-    represented by a failed result so scheduled callers can inspect status.
-    Validation and database loading are reported as pending integrations; no
-    such work is attempted until their owning modules expose a contract.
+
+def main(config_path: str | Path | None = None) -> dict[str, Any]:
+    """Run extraction, profiling, validation, and transformation once.
+
+    Structural validation errors stop the run before transformation. Record
+    rejects are saved under a run-specific name. The result includes validation
+    counts and summary; database loading remains a pending integration.
     """
     _configure_logging()
     run_id = uuid.uuid4().hex
     started_at = datetime.now(timezone.utc)
     source_counts: dict[str, int] = {}
+    source_sales_count: int | None = None
+    valid_sales_count: int | None = None
+    rejected_sales_count: int | None = None
+    validation_summary: dict[str, Any] | None = None
+    validation_status = "not_run"
+    rejected_output_path: str | None = None
     transformed_count: int | None = None
     status = "success"
     error: str | None = None
@@ -102,26 +113,81 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         config = load_config(config_path)
         sources = extract_all_sources(config_path)
         source_counts = {name: int(len(frame)) for name, frame in sources.items()}
+        source_sales_count = int(len(sources["sales"]))
         LOGGER.info(
             "Source extraction completed",
-            extra={"event": "extraction_completed", "run_id": run_id, "details": source_counts},
+            extra={"event": "extraction_completed", "run_id": run_id,
+                   "details": source_counts},
         )
 
         profile = generate_source_profile(config_path, sources=sources)
         LOGGER.info(
             "Source profiling completed",
-            extra={"event": "profiling_completed", "run_id": run_id, "details": {"datasets": len(profile)}},
+            extra={"event": "profiling_completed", "run_id": run_id,
+                   "details": {"datasets": len(profile)}},
         )
 
-        transformed = transform_data(sources)
+        validation_status = "running"
+        valid_df, rejected_df, validation_summary = validate_data(
+            sources, run_id=run_id, config=config
+        )
+        validation_status = "completed"
+        valid_sales_count = int(len(valid_df))
+        rejected_sales_count = int(len(rejected_df))
+
+        rejected_dir = _resolve_project_path(
+            config["paths"].get("rejected", "data/rejected")
+        )
+        rejected_dir.mkdir(parents=True, exist_ok=True)
+        rejected_path = rejected_dir / f"rejected_sales_{run_id}.csv"
+        rejected_df.to_csv(rejected_path, index=False)
+        rejected_output_path = str(rejected_path)
+
+        count_reconciliation_passed = (
+            source_sales_count == valid_sales_count + rejected_sales_count
+        )
+        validation_details = {
+            "validation_summary": validation_summary,
+            "source_count": source_sales_count,
+            "valid_count": valid_sales_count,
+            "rejected_count": rejected_sales_count,
+            "rejected_output_path": rejected_output_path,
+            "count_reconciliation_passed": count_reconciliation_passed,
+        }
+        LOGGER.info(
+            "Validation completed",
+            extra={"event": "validation_completed", "run_id": run_id,
+                   "details": validation_details},
+        )
+        if not count_reconciliation_passed:
+            raise RuntimeError(
+                "Validation count reconciliation failed: "
+                f"source={source_sales_count}, valid={valid_sales_count}, "
+                f"rejected={rejected_sales_count}"
+            )
+
+        validated_sources = {**sources, "sales": valid_df}
+        transformed = transform_data(validated_sources)
         transformed_count = int(len(transformed))
         LOGGER.info(
             "Transformation completed",
             extra={"event": "transformation_completed", "run_id": run_id,
-                   "details": {"records": transformed_count, "output_path": output_path}},
+                   "details": {"records": transformed_count,
+                               "output_path": output_path}},
         )
-    except Exception as exc:  # orchestration boundary: produce an inspectable failed run
+    except ValidationError as exc:
         status = "failed"
+        validation_status = "failed"
+        error = f"ValidationError: {exc}"
+        LOGGER.error(
+            "Pipeline stopped by structural validation failure",
+            extra={"event": "validation_failed", "run_id": run_id,
+                   "status": status, "details": {"error": error}},
+        )
+    except Exception as exc:  # orchestration boundary: return inspectable failure state
+        status = "failed"
+        if validation_status == "running":
+            validation_status = "failed"
         error = f"{type(exc).__name__}: {exc}"
         LOGGER.exception(
             "Pipeline run failed",
@@ -137,21 +203,38 @@ def main(config_path: str | Path | None = None) -> dict[str, Any]:
         "ended_at": ended_at.isoformat(),
         "duration_seconds": duration_seconds,
         "source_record_counts": source_counts,
+        "source_count": source_sales_count,
+        "valid_count": valid_sales_count,
+        "rejected_count": rejected_sales_count,
+        "validation_summary": validation_summary,
+        "rejected_output_path": rejected_output_path,
         "transformed_record_count": transformed_count,
         "output_path": output_path if transformed_count is not None else None,
-        "integrations": {"validation": "pending_interface", "database_loading": "pending_interface"},
+        "integrations": {
+            "validation": validation_status,
+            "database_loading": "pending_interface",
+        },
         "error": error,
     }
     LOGGER.info(
         "Pipeline run finished",
         extra={"event": "pipeline_finished", "run_id": run_id, "status": status,
                "duration_seconds": duration_seconds,
-               "details": {"source_record_counts": source_counts,
-                           "transformed_record_count": transformed_count}},
+               "details": {
+                   "source_record_counts": source_counts,
+                   "source_count": source_sales_count,
+                   "valid_count": valid_sales_count,
+                   "rejected_count": rejected_sales_count,
+                   "validation_summary": validation_summary,
+                   "rejected_output_path": rejected_output_path,
+                   "transformed_record_count": transformed_count,
+               }},
     )
     print(
         f"Pipeline {status}: run_id={run_id}, duration={duration_seconds:.3f}s, "
-        f"sources={source_counts}, transformed={transformed_count}"
+        f"sources={source_counts}, source_sales={source_sales_count}, "
+        f"valid={valid_sales_count}, rejected={rejected_sales_count}, "
+        f"transformed={transformed_count}"
     )
     return result
 

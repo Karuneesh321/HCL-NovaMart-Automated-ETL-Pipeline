@@ -1,14 +1,11 @@
 order_id,order_date,customer_id,product_id,quantity,unit_price,discount,store_id,gross_amount,net_sales,customer_name,customer_city,customer_matched,product_name,category,product_matched,store_name,region,store_matched
 O000001,2025-02-02,C0074,P0018,8,958.0,477.05,S006,7664.0,7186.95,Aarav Kapoor,Jaipur,True,Kids Sports Shoes,Footwear,True,Pune Koregaon Park,West,True
 O000002,2025-12-27,C0052,P0008,6,142.0,27.51,S005,852.0,824.49,Nisha Iyer,Bengaluru,True,Mixed Pickle 500g,Grocery,True,Chennai T Nagar,South,True
-O000003,2025-08-23,C0086,P0036,7,1056.0,1048.04,S006,7392.0,6343.96,Rahul Joshi,Bengaluru,True,Insulated Casserole,Home & Kitchen,True,Pune Koregaon Park,West,True
 O000004,2025-03-15,C0074,P0022,3,1981.0,1155.54,S003,5943.0,4787.46,Aarav Kapoor,Jaipur,True,Stainless Steel Dinner Set,Home & Kitchen,True,Bengaluru Indiranagar,South,True
-O000005,2025-12-22,C0010,P0007,7,113.0,119.11,S005,791.0,671.89,Diya Nair,Chennai,True,Jaggery Powder 1kg,Grocery,True,Chennai T Nagar,South,True
 O000006,2025-09-03,C0067,P0026,5,354.0,306.51,S009,1770.0,1463.49,Meera Iyer,Hyderabad,True,Water Bottle 1L,Home & Kitchen,True,Jaipur C Scheme,North,True
 O000007,2025-08-24,C0027,P0047,5,258.0,236.39,S001,1290.0,1053.61,Meera Bose,Ahmedabad,True,Indoor Money Plant,Home & Garden,True,Mumbai Andheri,West,True
 O000008,2025-01-05,C0057,P0002,9,190.0,221.75,S009,1710.0,1488.25,Kiran Pillai,Bengaluru,True,Toor Dal 1kg,Grocery,True,Jaipur C Scheme,North,True
 O000009,2025-04-17,C0041,P0012,10,1513.0,485.78,S008,15130.0,14644.22,Ishaan Singh,Mumbai,True,Denim Jeans,Apparel,True,Kolkata Salt Lake,East,True
-O000010,2025-04-02,C0085,P0040,3,1255.0,726.9,S009,3765.0,3038.1,Ananya Nair,Lucknow,True,Electric Toothbrush,Personal Care,True,Jaipur C Scheme,North,True
 O000011,2025-09-11,C0099,P0037,7,396.0,106.51,S005,2772.0,2665.49,Aarav Desai,Pune,True,Face Moisturizer 100ml,Personal Care,True,Chennai T Nagar,South,True
 O000012,2025-01-03,C0083,P0017,10,1576.0,230.37,S010,15760.0,15529.63,Siddharth Desai,Ahmedabad,True,Canvas Sneakers,Footwear,True,Kochi Edappally,South,True
 O000013,2025-07-16,C0054,P0001,4,640.0,130.13,S004,2560.0,2429.87,Ishaan Singh,Delhi,True,Basmati Rice 5kg,Grocery,True,Hyderabad Banjara Hills,South,True
@@ -18,7 +15,6 @@ O000016,2025-10-19,C0076,P0029,3,1573.0,783.2,S004,4719.0,3935.8,Pooja Khan,Indo
 O000017,2025-04-14,C0058,P0026,9,334.0,550.5,S010,3006.0,2455.5,Meera Singh,Lucknow,True,Water Bottle 1L,Home & Kitchen,True,Kochi Edappally,South,True
 O000018,2025-02-02,C0012,P0028,5,838.0,411.05,S004,4190.0,3778.95,Vikram Patel,Hyderabad,True,Wireless Mouse,Electronics,True,Hyderabad Banjara Hills,South,True
 O000019,2025-05-20,C0089,P0037,1,405.0,35.36,S007,405.0,369.64,Nisha Bose,Chennai,True,Face Moisturizer 100ml,Personal Care,True,Ahmedabad Satellite,West,True
-O000020,2025-04-24,C0060,P0007,3,111.0,56.68,S008,333.0,276.32,Siddharth Menon,Kochi,True,Jaggery Powder 1kg,Grocery,True,Kolkata Salt Lake,East,True
 O000021,2025-12-12,C0050,P0011,1,872.0,22.74,S001,872.0,849.26,Saanvi Pillai,Kochi,True,Cotton Kurta,Apparel,True,Mumbai Andheri,West,True
 O000022,2025-06-30,C0042,P0001,6,673.0,231.63,S002,4038.0,3806.37,Siddharth Kulkarni,Indore,True,Basmati Rice 5kg,Grocery,True,Delhi Connaught Place,North,True
 O000023,2025-12-30,C0077,P0014,7,771.0,1015.77,S008,5397.0,4381.23,Kavya Kulkarni,Kolkata,True,Kids School Uniform Set,Apparel,True,Kolkata Salt Lake,East,True
@@ -32,20 +28,16 @@ O000030,2025-11-18,C0029,P0026,1,338.0,20.74,S007,338.0,317.26,Kavya Patel,Delhi
 O000031,2025-04-05,C0012,P0019,1,2482.0,413.96,S003,2482.0,2068.04,Vikram Patel,Hyderabad,True,Steel Pressure Cooker 5L,Home & Kitchen,True,Bengaluru Indiranagar,South,True
 O000032,2025-12-05,C0038,P0010,3,520.0,241.53,S001,1560.0,1318.47,Aditya Pillai,Delhi,True,Almonds 500g,Grocery,True,Mumbai Andheri,West,True
 O000033,2025-10-07,C0070,P0010,2,505.0,176.37,S002,1010.0,833.63,Diya Nair,Indore,True,Almonds 500g,Grocery,True,Delhi Connaught Place,North,True
-O000034,2025-11-04,C0097,P0007,10,110.0,210.33,S006,1100.0,889.67,Meera Bose,Bengaluru,True,Jaggery Powder 1kg,Grocery,True,Pune Koregaon Park,West,True
 O000035,2025-10-30,C0094,P0020,2,868.0,168.8,S005,1736.0,1567.2,Ishaan Khan,Pune,True,Non-stick Tawa,Home & Kitchen,True,Chennai T Nagar,South,True
 O000036,2025-04-11,C0095,P0046,7,296.0,312.66,S001,2072.0,1759.34,Aarav Singh,Kochi,True,Microfiber Cleaning Cloths,Automotive,True,Mumbai Andheri,West,True
 O000037,2025-06-14,C0045,P0002,3,186.0,39.08,S004,558.0,518.92,Vikram Reddy,Chennai,True,Toor Dal 1kg,Grocery,True,Hyderabad Banjara Hills,South,True
-O000038,2025-02-12,C0077,P0033,8,1858.0,1340.85,S008,14864.0,13523.15,Kavya Kulkarni,Kolkata,True,Cricket Bat,Sports & Outdoors,True,Kolkata Salt Lake,East,True
 O000039,2025-03-02,C0061,P0049,4,1319.0,830.82,S007,5276.0,4445.18,Ananya Nair,Indore,True,Dog Food 3kg,Pet Supplies,True,Ahmedabad Satellite,West,True
 O000040,2025-06-17,C0018,P0022,10,1997.0,4137.0,S001,19970.0,15833.0,Diya Verma,Pune,True,Stainless Steel Dinner Set,Home & Kitchen,True,Mumbai Andheri,West,True
-O000041,2025-06-14,C0081,P0041,10,876.0,1565.32,S001,8760.0,7194.68,Rohan Kulkarni,Chennai,True,Baby Diapers Pack,Baby & Kids,True,Mumbai Andheri,West,True
 O000042,2025-05-15,C0053,P0044,5,596.0,496.41,S009,2980.0,2483.59,Saanvi Desai,Mumbai,True,Story Books Set,Baby & Kids,True,Jaipur C Scheme,North,True
 O000043,2025-08-26,C0062,P0044,2,628.0,12.18,S004,1256.0,1243.82,Saanvi Mehta,Indore,True,Story Books Set,Baby & Kids,True,Hyderabad Banjara Hills,South,True
 O000044,2025-08-18,C0030,P0049,3,1319.0,789.2,S008,3957.0,3167.8,Vikram Kapoor,Delhi,True,Dog Food 3kg,Pet Supplies,True,Kolkata Salt Lake,East,True
 O000045,2025-05-21,C0062,P0042,8,1302.0,1819.69,S004,10416.0,8596.31,Saanvi Mehta,Indore,True,Building Blocks Set,Baby & Kids,True,Hyderabad Banjara Hills,South,True
 O000046,2025-07-23,C0014,P0020,3,929.0,242.44,S008,2787.0,2544.56,Aarav Chopra,Delhi,True,Non-stick Tawa,Home & Kitchen,True,Kolkata Salt Lake,East,True
-O000047,2025-09-16,C0015,P0007,2,120.0,30.31,S001,240.0,209.69,Priya Singh,Ahmedabad,True,Jaggery Powder 1kg,Grocery,True,Mumbai Andheri,West,True
 O000048,2025-02-01,C0066,P0017,1,1615.0,285.23,S002,1615.0,1329.77,Kavya Mehta,Hyderabad,True,Canvas Sneakers,Footwear,True,Delhi Connaught Place,North,True
 O000049,2025-02-11,C0030,P0014,10,810.0,1606.76,S005,8100.0,6493.24,Vikram Kapoor,Delhi,True,Kids School Uniform Set,Apparel,True,Chennai T Nagar,South,True
 O000050,2025-04-22,C0086,P0021,10,3673.0,3436.79,S004,36730.0,33293.21,Rahul Joshi,Bengaluru,True,Mixer Grinder 750W,Home & Kitchen,True,Hyderabad Banjara Hills,South,True
@@ -63,14 +55,11 @@ O000061,2025-05-22,C0036,P0025,2,611.0,110.72,S007,1222.0,1111.28,Vikram Joshi,L
 O000062,2025-07-08,C0056,P0045,8,497.0,168.22,S001,3976.0,3807.78,Aarav Sharma,Mumbai,True,Car Phone Holder,Automotive,True,Mumbai Andheri,West,True
 O000063,2025-11-27,C0013,P0031,9,17552.0,20780.31,S007,157968.0,137187.69,Pooja Iyer,Indore,True,Smartphone 128GB,Electronics,True,Ahmedabad Satellite,West,True
 O000064,2025-06-23,C0024,P0011,4,879.0,43.28,S008,3516.0,3472.72,Ishaan Das,Pune,True,Cotton Kurta,Apparel,True,Kolkata Salt Lake,East,True
-O000065,2025-01-26,C0063,P0033,2,1823.0,388.53,S005,3646.0,3257.47,Kiran Patel,Chennai,True,Cricket Bat,Sports & Outdoors,True,Chennai T Nagar,South,True
 O000066,2025-10-10,C0026,P0022,9,2056.0,3111.62,S008,18504.0,15392.38,Neha Verma,Mumbai,True,Stainless Steel Dinner Set,Home & Kitchen,True,Kolkata Salt Lake,East,True
 O000067,2025-11-09,C0042,P0031,3,17497.0,4527.22,S003,52491.0,47963.78,Siddharth Kulkarni,Indore,True,Smartphone 128GB,Electronics,True,Bengaluru Indiranagar,South,True
 O000068,2025-08-15,C0073,P0019,8,2383.0,1745.69,S009,19064.0,17318.31,Pooja Rao,Chennai,True,Steel Pressure Cooker 5L,Home & Kitchen,True,Jaipur C Scheme,North,True
-O000069,2025-02-22,C0088,P0041,7,883.0,931.93,S003,6181.0,5249.07,Aditi Patel,Ahmedabad,True,Baby Diapers Pack,Baby & Kids,True,Bengaluru Indiranagar,South,True
 O000070,2025-07-10,C0071,P0016,5,1180.0,1001.85,S006,5900.0,4898.15,Siddharth Mehta,Kochi,True,Leather Sandals,Footwear,True,Pune Koregaon Park,West,True
 O000071,2025-10-01,C0094,P0024,2,769.0,204.33,S005,1538.0,1333.67,Ishaan Khan,Pune,True,LED Desk Lamp,Home & Kitchen,True,Chennai T Nagar,South,True
-O000072,2025-08-23,C0024,P0007,2,114.0,14.27,S004,228.0,213.73,Ishaan Das,Pune,True,Jaggery Powder 1kg,Grocery,True,Hyderabad Banjara Hills,South,True
 O000073,2025-06-28,C0042,P0025,7,586.0,287.41,S004,4102.0,3814.59,Siddharth Kulkarni,Indore,True,Storage Container Set,Home & Kitchen,True,Hyderabad Banjara Hills,South,True
 O000074,2025-11-18,C0080,P0030,4,972.0,770.17,S010,3888.0,3117.83,Ishaan Das,Bengaluru,True,USB-C Fast Charger,Electronics,True,Kochi Edappally,South,True
 O000075,2025-04-10,C0083,P0004,4,272.0,208.03,S010,1088.0,879.97,Siddharth Desai,Ahmedabad,True,Whole Wheat Atta 5kg,Grocery,True,Kochi Edappally,South,True
@@ -101,7 +90,6 @@ O000099,2025-01-11,C0083,P0043,6,1077.0,340.44,S003,6462.0,6121.56,Siddharth Des
 O000100,2025-02-25,C0010,P0047,8,255.0,282.5,S001,2040.0,1757.5,Diya Nair,Chennai,True,Indoor Money Plant,Home & Garden,True,Mumbai Andheri,West,True
 O000101,2025-10-01,C0062,P0038,5,366.0,20.2,S004,1830.0,1809.8,Saanvi Mehta,Indore,True,Herbal Shampoo 650ml,Personal Care,True,Hyderabad Banjara Hills,South,True
 O000102,2025-06-30,C0003,P0026,2,348.0,16.6,S006,696.0,679.4,Kavya Desai,Pune,True,Water Bottle 1L,Home & Kitchen,True,Pune Koregaon Park,West,True
-O000103,2025-10-22,C0050,P0007,6,111.0,26.45,S007,666.0,639.55,Saanvi Pillai,Kochi,True,Jaggery Powder 1kg,Grocery,True,Ahmedabad Satellite,West,True
 O000104,2025-09-16,C0010,P0045,2,522.0,201.29,S002,1044.0,842.71,Diya Nair,Chennai,True,Car Phone Holder,Automotive,True,Delhi Connaught Place,North,True
 O000105,2025-01-04,C0031,P0017,10,1581.0,1664.2,S007,15810.0,14145.8,Kavya Desai,Lucknow,True,Canvas Sneakers,Footwear,True,Ahmedabad Satellite,West,True
 O000106,2025-07-10,C0018,P0035,1,1355.0,221.9,S008,1355.0,1133.1,Diya Verma,Pune,True,Badminton Racket,Sports & Outdoors,True,Kolkata Salt Lake,East,True
@@ -121,7 +109,6 @@ O000119,2025-09-03,C0095,P0045,2,479.0,57.37,S001,958.0,900.63,Aarav Singh,Kochi
 O000120,2025-04-22,C0083,P0037,5,381.0,46.1,S005,1905.0,1858.9,Siddharth Desai,Ahmedabad,True,Face Moisturizer 100ml,Personal Care,True,Chennai T Nagar,South,True
 O000121,2025-04-26,C0053,P0029,1,1548.0,288.68,S004,1548.0,1259.32,Saanvi Desai,Mumbai,True,Power Bank 10000mAh,Electronics,True,Hyderabad Banjara Hills,South,True
 O000122,2025-10-07,C0008,P0001,3,667.0,326.33,S002,2001.0,1674.67,Ishaan Desai,Indore,True,Basmati Rice 5kg,Grocery,True,Delhi Connaught Place,North,True
-O000123,2025-01-20,C0083,P0007,6,110.0,121.68,S002,660.0,538.32,Siddharth Desai,Ahmedabad,True,Jaggery Powder 1kg,Grocery,True,Delhi Connaught Place,North,True
 O000124,2025-07-19,C0063,P0032,6,454.0,229.94,S002,2724.0,2494.06,Kiran Patel,Chennai,True,HDMI Cable 2m,Electronics,True,Delhi Connaught Place,North,True
 O000125,2025-01-04,C0025,P0020,2,915.0,26.47,S001,1830.0,1803.53,Neha Iyer,Delhi,True,Non-stick Tawa,Home & Kitchen,True,Mumbai Andheri,West,True
 O000126,2025-02-25,C0020,P0035,6,1235.0,167.04,S007,7410.0,7242.96,Nisha Gupta,Chennai,True,Badminton Racket,Sports & Outdoors,True,Ahmedabad Satellite,West,True
@@ -135,11 +122,9 @@ O000133,2025-01-28,C0040,P0005,7,335.0,73.15,S010,2345.0,2271.85,Ishaan Singh,Mu
 O000134,2025-12-24,C0040,P0042,4,1302.0,759.04,S007,5208.0,4448.96,Ishaan Singh,Mumbai,True,Building Blocks Set,Baby & Kids,True,Ahmedabad Satellite,West,True
 O000135,2025-12-08,C0036,P0006,3,414.0,73.62,S001,1242.0,1168.38,Vikram Joshi,Lucknow,True,Filter Coffee 500g,Grocery,True,Mumbai Andheri,West,True
 O000136,2025-12-10,C0077,P0030,1,965.0,180.66,S004,965.0,784.34,Kavya Kulkarni,Kolkata,True,USB-C Fast Charger,Electronics,True,Hyderabad Banjara Hills,South,True
-O000137,2025-12-07,C0053,P0007,3,115.0,6.67,S006,345.0,338.33,Saanvi Desai,Mumbai,True,Jaggery Powder 1kg,Grocery,True,Pune Koregaon Park,West,True
 O000138,2025-03-02,C0020,P0011,8,866.0,129.96,S005,6928.0,6798.04,Nisha Gupta,Chennai,True,Cotton Kurta,Apparel,True,Chennai T Nagar,South,True
 O000139,2025-08-28,C0055,P0050,5,726.0,141.77,S002,3630.0,3488.23,Rohan Menon,Lucknow,True,Cat Litter 5kg,Pet Supplies,True,Delhi Connaught Place,North,True
 O000140,2025-02-12,C0029,P0006,9,404.0,327.73,S008,3636.0,3308.27,Kavya Patel,Delhi,True,Filter Coffee 500g,Grocery,True,Kolkata Salt Lake,East,True
-O000141,2025-02-28,C0030,P0007,1,115.0,10.59,S005,115.0,104.41,Vikram Kapoor,Delhi,True,Jaggery Powder 1kg,Grocery,True,Chennai T Nagar,South,True
 O000142,2025-12-30,C0052,P0045,9,482.0,540.78,S002,4338.0,3797.22,Nisha Iyer,Bengaluru,True,Car Phone Holder,Automotive,True,Delhi Connaught Place,North,True
 O000143,2025-07-05,C0042,P0018,8,983.0,1209.03,S010,7864.0,6654.97,Siddharth Kulkarni,Indore,True,Kids Sports Shoes,Footwear,True,Kochi Edappally,South,True
 O000144,2025-05-09,C0058,P0045,8,489.0,185.04,S002,3912.0,3726.96,Meera Singh,Lucknow,True,Car Phone Holder,Automotive,True,Delhi Connaught Place,North,True
@@ -159,11 +144,9 @@ O000157,2025-01-21,C0097,P0029,8,1576.0,172.35,S005,12608.0,12435.65,Meera Bose,
 O000158,2025-02-19,C0082,P0034,7,667.0,335.47,S005,4669.0,4333.53,Tanvi Singh,Jaipur,True,Yoga Mat,Sports & Outdoors,True,Chennai T Nagar,South,True
 O000159,2025-10-06,C0020,P0026,10,338.0,631.18,S004,3380.0,2748.82,Nisha Gupta,Chennai,True,Water Bottle 1L,Home & Kitchen,True,Hyderabad Banjara Hills,South,True
 O000160,2025-05-23,C0069,P0046,7,308.0,1.99,S008,2156.0,2154.01,Rahul Patel,Jaipur,True,Microfiber Cleaning Cloths,Automotive,True,Kolkata Salt Lake,East,True
-O000161,2025-04-22,C0032,P0033,6,1814.0,295.33,S010,10884.0,10588.67,Vikram Sharma,Jaipur,True,Cricket Bat,Sports & Outdoors,True,Kochi Edappally,South,True
 O000162,2025-10-21,C0096,P0005,8,316.0,316.91,S004,2528.0,2211.09,Ishaan Gupta,Indore,True,Assam Tea 500g,Grocery,True,Hyderabad Banjara Hills,South,True
 O000163,2025-08-14,C0014,P0031,10,16414.0,22799.11,S001,164140.0,141340.89,Aarav Chopra,Delhi,True,Smartphone 128GB,Electronics,True,Mumbai Andheri,West,True
 O000164,2025-07-09,C0056,P0018,7,1025.0,760.29,S004,7175.0,6414.71,Aarav Sharma,Mumbai,True,Kids Sports Shoes,Footwear,True,Hyderabad Banjara Hills,South,True
-O000165,2025-08-21,C0076,P0007,1,113.0,15.67,S005,113.0,97.33,Pooja Khan,Indore,True,Jaggery Powder 1kg,Grocery,True,Chennai T Nagar,South,True
 O000166,2025-06-24,C0060,P0014,6,769.0,148.28,S009,4614.0,4465.72,Siddharth Menon,Kochi,True,Kids School Uniform Set,Apparel,True,Jaipur C Scheme,North,True
 O000167,2025-08-18,C0001,P0037,10,405.0,803.53,S009,4050.0,3246.47,Meera Pillai,Chennai,True,Face Moisturizer 100ml,Personal Care,True,Jaipur C Scheme,North,True
 O000168,2025-06-11,C0049,P0046,10,311.0,426.88,S001,3110.0,2683.12,Ishaan Chopra,Jaipur,True,Microfiber Cleaning Cloths,Automotive,True,Mumbai Andheri,West,True
@@ -174,7 +157,6 @@ O000172,2025-08-30,C0012,P0002,4,189.0,97.3,S009,756.0,658.7,Vikram Patel,Hydera
 O000173,2025-10-15,C0014,P0006,7,392.0,482.25,S004,2744.0,2261.75,Aarav Chopra,Delhi,True,Filter Coffee 500g,Grocery,True,Hyderabad Banjara Hills,South,True
 O000174,2025-02-27,C0012,P0016,5,1171.0,1206.67,S006,5855.0,4648.33,Vikram Patel,Hyderabad,True,Leather Sandals,Footwear,True,Pune Koregaon Park,West,True
 O000175,2025-05-21,C0002,P0006,10,405.0,471.64,S002,4050.0,3578.36,Vikram Iyer,Ahmedabad,True,Filter Coffee 500g,Grocery,True,Delhi Connaught Place,North,True
-O000176,2025-06-04,C0039,P0036,2,1134.0,330.05,S006,2268.0,1937.95,Siddharth Verma,Mumbai,True,Insulated Casserole,Home & Kitchen,True,Pune Koregaon Park,West,True
 O000177,2025-10-20,C0070,P0027,5,3100.0,3132.75,S003,15500.0,12367.25,Diya Nair,Indore,True,Bluetooth Earbuds,Electronics,True,Bengaluru Indiranagar,South,True
 O000178,2025-08-11,C0098,P0014,9,795.0,10.46,S003,7155.0,7144.54,Priya Nair,Kolkata,True,Kids School Uniform Set,Apparel,True,Bengaluru Indiranagar,South,True
 O000179,2025-02-04,C0090,P0015,3,2279.0,952.59,S010,6837.0,5884.41,Aditi Menon,Lucknow,True,Running Shoes,Footwear,True,Kochi Edappally,South,True
@@ -206,7 +188,6 @@ O000204,2025-01-28,C0072,P0030,6,977.0,970.02,S003,5862.0,4891.98,Tanvi Patel,In
 O000205,2025-10-01,C0005,P0025,1,581.0,113.14,S010,581.0,467.86,Nisha Verma,Chennai,True,Storage Container Set,Home & Kitchen,True,Kochi Edappally,South,True
 O000206,2025-11-20,C0097,P0034,2,683.0,116.11,S001,1366.0,1249.89,Meera Bose,Bengaluru,True,Yoga Mat,Sports & Outdoors,True,Mumbai Andheri,West,True
 O000207,2025-09-23,C0054,P0037,4,405.0,231.27,S009,1620.0,1388.73,Ishaan Singh,Delhi,True,Face Moisturizer 100ml,Personal Care,True,Jaipur C Scheme,North,True
-O000208,2025-03-01,C0054,P0040,3,1227.0,585.71,S005,3681.0,3095.29,Ishaan Singh,Delhi,True,Electric Toothbrush,Personal Care,True,Chennai T Nagar,South,True
 O000209,2025-06-25,C0093,P0028,8,788.0,511.03,S010,6304.0,5792.97,Aditi Kulkarni,Bengaluru,True,Wireless Mouse,Electronics,True,Kochi Edappally,South,True
 O000210,2025-11-26,C0074,P0014,3,796.0,257.82,S007,2388.0,2130.18,Aarav Kapoor,Jaipur,True,Kids School Uniform Set,Apparel,True,Ahmedabad Satellite,West,True
 O000211,2025-02-04,C0020,P0021,8,3364.0,2014.87,S008,26912.0,24897.13,Nisha Gupta,Chennai,True,Mixer Grinder 750W,Home & Kitchen,True,Kolkata Salt Lake,East,True
@@ -240,7 +221,6 @@ O000238,2025-05-14,C0032,P0016,4,1173.0,154.72,S003,4692.0,4537.28,Vikram Sharma
 O000239,2025-07-27,C0042,P0046,1,288.0,6.81,S004,288.0,281.19,Siddharth Kulkarni,Indore,True,Microfiber Cleaning Cloths,Automotive,True,Hyderabad Banjara Hills,South,True
 O000240,2025-09-06,C0070,P0010,4,497.0,288.89,S009,1988.0,1699.11,Diya Nair,Indore,True,Almonds 500g,Grocery,True,Jaipur C Scheme,North,True
 O000241,2025-05-14,C0092,P0010,5,489.0,158.0,S009,2445.0,2287.0,Rohan Kulkarni,Mumbai,True,Almonds 500g,Grocery,True,Jaipur C Scheme,North,True
-O000242,2025-02-21,C0008,P0033,3,1784.0,866.29,S008,5352.0,4485.71,Ishaan Desai,Indore,True,Cricket Bat,Sports & Outdoors,True,Kolkata Salt Lake,East,True
 O000243,2025-08-25,C0037,P0017,9,1607.0,1592.94,S008,14463.0,12870.06,Arjun Gupta,Chennai,True,Canvas Sneakers,Footwear,True,Kolkata Salt Lake,East,True
 O000244,2025-04-19,C0093,P0042,5,1352.0,1261.13,S008,6760.0,5498.87,Aditi Kulkarni,Bengaluru,True,Building Blocks Set,Baby & Kids,True,Kolkata Salt Lake,East,True
 O000245,2025-07-31,C0037,P0039,4,537.0,216.77,S006,2148.0,1931.23,Arjun Gupta,Chennai,True,Sunscreen SPF 50,Personal Care,True,Pune Koregaon Park,West,True
@@ -252,7 +232,6 @@ O000250,2025-09-13,C0084,P0044,9,616.0,632.34,S001,5544.0,4911.66,Ananya Pillai,
 O000251,2025-09-25,C0098,P0029,7,1657.0,1879.71,S002,11599.0,9719.29,Priya Nair,Kolkata,True,Power Bank 10000mAh,Electronics,True,Delhi Connaught Place,North,True
 O000252,2025-03-09,C0100,P0022,7,2012.0,287.05,S003,14084.0,13796.95,Kiran Das,Kochi,True,Stainless Steel Dinner Set,Home & Kitchen,True,Bengaluru Indiranagar,South,True
 O000253,2025-06-16,C0004,P0038,3,347.0,128.23,S002,1041.0,912.77,Aditi Das,Kolkata,True,Herbal Shampoo 650ml,Personal Care,True,Delhi Connaught Place,North,True
-O000254,2025-06-15,C0020,P0040,4,1206.0,499.04,S007,4824.0,4324.96,Nisha Gupta,Chennai,True,Electric Toothbrush,Personal Care,True,Ahmedabad Satellite,West,True
 O000255,2025-09-18,C0019,P0048,9,769.0,31.88,S002,6921.0,6889.12,Meera Nair,Kochi,True,Garden Tool Set,Home & Garden,True,Delhi Connaught Place,North,True
 O000256,2025-01-19,C0100,P0025,4,590.0,310.03,S008,2360.0,2049.97,Kiran Das,Kochi,True,Storage Container Set,Home & Kitchen,True,Kolkata Salt Lake,East,True
 O000257,2025-04-12,C0018,P0038,9,347.0,357.51,S003,3123.0,2765.49,Diya Verma,Pune,True,Herbal Shampoo 650ml,Personal Care,True,Bengaluru Indiranagar,South,True
@@ -265,7 +244,6 @@ O000263,2025-06-17,C0046,P0010,1,478.0,71.68,S004,478.0,406.32,Nisha Kulkarni,Pu
 O000264,2025-06-05,C0037,P0014,6,800.0,304.91,S002,4800.0,4495.09,Arjun Gupta,Chennai,True,Kids School Uniform Set,Apparel,True,Delhi Connaught Place,North,True
 O000265,2025-05-22,C0020,P0010,5,492.0,484.55,S010,2460.0,1975.45,Nisha Gupta,Chennai,True,Almonds 500g,Grocery,True,Kochi Edappally,South,True
 O000266,2025-07-25,C0014,P0013,8,1897.0,2774.66,S001,15176.0,12401.34,Aarav Chopra,Delhi,True,Cotton Saree,Apparel,True,Mumbai Andheri,West,True
-O000267,2025-02-25,C0028,P0041,6,937.0,957.85,S001,5622.0,4664.15,Kiran Chopra,Ahmedabad,True,Baby Diapers Pack,Baby & Kids,True,Mumbai Andheri,West,True
 O000268,2025-12-05,C0054,P0002,3,188.0,0.83,S005,564.0,563.17,Ishaan Singh,Delhi,True,Toor Dal 1kg,Grocery,True,Chennai T Nagar,South,True
 O000269,2025-08-29,C0045,P0039,4,547.0,454.01,S002,2188.0,1733.99,Vikram Reddy,Chennai,True,Sunscreen SPF 50,Personal Care,True,Delhi Connaught Place,North,True
 O000270,2025-07-09,C0100,P0020,7,876.0,591.42,S010,6132.0,5540.58,Kiran Das,Kochi,True,Non-stick Tawa,Home & Kitchen,True,Kochi Edappally,South,True
@@ -284,12 +262,10 @@ O000282,2025-07-25,C0048,P0046,5,298.0,77.89,S008,1490.0,1412.11,Diya Chopra,Ind
 O000283,2025-07-23,C0092,P0037,6,408.0,221.27,S010,2448.0,2226.73,Rohan Kulkarni,Mumbai,True,Face Moisturizer 100ml,Personal Care,True,Kochi Edappally,South,True
 O000284,2025-01-19,C0075,P0012,2,1536.0,238.66,S009,3072.0,2833.34,Pooja Bose,Mumbai,True,Denim Jeans,Apparel,True,Jaipur C Scheme,North,True
 O000285,2025-05-24,C0073,P0034,9,672.0,1072.91,S003,6048.0,4975.09,Pooja Rao,Chennai,True,Yoga Mat,Sports & Outdoors,True,Bengaluru Indiranagar,South,True
-O000286,2025-08-01,C0097,P0033,3,1734.0,1062.69,S001,5202.0,4139.31,Meera Bose,Bengaluru,True,Cricket Bat,Sports & Outdoors,True,Mumbai Andheri,West,True
 O000287,2025-03-09,C0086,P0037,8,415.0,55.73,S004,3320.0,3264.27,Rahul Joshi,Bengaluru,True,Face Moisturizer 100ml,Personal Care,True,Hyderabad Banjara Hills,South,True
 O000288,2025-09-29,C0006,P0024,3,832.0,446.08,S010,2496.0,2049.92,Ishaan Kapoor,Mumbai,True,LED Desk Lamp,Home & Kitchen,True,Kochi Edappally,South,True
 O000289,2025-11-22,C0073,P0012,6,1431.0,76.06,S005,8586.0,8509.94,Pooja Rao,Chennai,True,Denim Jeans,Apparel,True,Chennai T Nagar,South,True
 O000290,2025-12-28,C0004,P0010,10,497.0,54.8,S010,4970.0,4915.2,Aditi Das,Kolkata,True,Almonds 500g,Grocery,True,Kochi Edappally,South,True
-O000291,2025-05-02,C0054,P0033,10,1780.0,2180.41,S005,17800.0,15619.59,Ishaan Singh,Delhi,True,Cricket Bat,Sports & Outdoors,True,Chennai T Nagar,South,True
 O000292,2025-06-14,C0058,P0017,1,1580.0,66.97,S010,1580.0,1513.03,Meera Singh,Lucknow,True,Canvas Sneakers,Footwear,True,Kochi Edappally,South,True
 O000293,2025-02-24,C0039,P0023,9,1269.0,195.65,S004,11421.0,11225.35,Siddharth Verma,Mumbai,True,Cotton Bedsheet Double,Home & Kitchen,True,Hyderabad Banjara Hills,South,True
 O000294,2025-07-04,C0009,P0039,3,542.0,23.86,S007,1626.0,1602.14,Tanvi Joshi,Ahmedabad,True,Sunscreen SPF 50,Personal Care,True,Ahmedabad Satellite,West,True
@@ -302,14 +278,12 @@ O000300,2025-11-15,C0062,P0001,5,663.0,93.5,S007,3315.0,3221.5,Saanvi Mehta,Indo
 O000301,2025-10-14,C0061,P0004,9,275.0,369.66,S006,2475.0,2105.34,Ananya Nair,Indore,True,Whole Wheat Atta 5kg,Grocery,True,Pune Koregaon Park,West,True
 O000302,2025-11-01,C0001,P0047,4,242.0,192.67,S008,968.0,775.33,Meera Pillai,Chennai,True,Indoor Money Plant,Home & Garden,True,Kolkata Salt Lake,East,True
 O000303,2025-07-05,C0070,P0025,8,582.0,349.73,S006,4656.0,4306.27,Diya Nair,Indore,True,Storage Container Set,Home & Kitchen,True,Pune Koregaon Park,West,True
-O000304,2025-09-26,C0039,P0040,10,1148.0,265.03,S007,11480.0,11214.97,Siddharth Verma,Mumbai,True,Electric Toothbrush,Personal Care,True,Ahmedabad Satellite,West,True
 O000305,2025-01-05,C0073,P0050,5,678.0,575.04,S002,3390.0,2814.96,Pooja Rao,Chennai,True,Cat Litter 5kg,Pet Supplies,True,Delhi Connaught Place,North,True
 O000306,2025-03-10,C0063,P0001,7,622.0,579.61,S003,4354.0,3774.39,Kiran Patel,Chennai,True,Basmati Rice 5kg,Grocery,True,Bengaluru Indiranagar,South,True
 O000307,2025-08-07,C0027,P0027,7,3082.0,889.91,S006,21574.0,20684.09,Meera Bose,Ahmedabad,True,Bluetooth Earbuds,Electronics,True,Pune Koregaon Park,West,True
 O000308,2025-06-11,C0051,P0002,1,190.0,1.84,S009,190.0,188.16,Tanvi Joshi,Lucknow,True,Toor Dal 1kg,Grocery,True,Jaipur C Scheme,North,True
 O000309,2025-08-08,C0041,P0014,3,786.0,488.0,S008,2358.0,1870.0,Ishaan Singh,Mumbai,True,Kids School Uniform Set,Apparel,True,Kolkata Salt Lake,East,True
 O000310,2025-11-08,C0031,P0002,2,194.0,44.23,S004,388.0,343.77,Kavya Desai,Lucknow,True,Toor Dal 1kg,Grocery,True,Hyderabad Banjara Hills,South,True
-O000311,2025-10-31,C0078,P0041,2,944.0,381.92,S006,1888.0,1506.08,Priya Menon,Ahmedabad,True,Baby Diapers Pack,Baby & Kids,True,Pune Koregaon Park,West,True
 O000312,2025-02-11,C0029,P0049,10,1296.0,1900.21,S007,12960.0,11059.79,Kavya Patel,Delhi,True,Dog Food 3kg,Pet Supplies,True,Ahmedabad Satellite,West,True
 O000313,2025-11-03,C0065,P0048,9,766.0,64.78,S003,6894.0,6829.22,Rahul Mehta,Lucknow,True,Garden Tool Set,Home & Garden,True,Bengaluru Indiranagar,South,True
 O000314,2025-04-25,C0011,P0045,8,486.0,202.66,S009,3888.0,3685.34,Aarav Rao,Kolkata,True,Car Phone Holder,Automotive,True,Jaipur C Scheme,North,True
@@ -323,9 +297,7 @@ O000321,2025-09-09,C0030,P0038,8,345.0,500.81,S008,2760.0,2259.19,Vikram Kapoor,
 O000322,2025-04-16,C0009,P0042,1,1362.0,95.56,S003,1362.0,1266.44,Tanvi Joshi,Ahmedabad,True,Building Blocks Set,Baby & Kids,True,Bengaluru Indiranagar,South,True
 O000323,2025-08-07,C0041,P0027,8,2889.0,1704.13,S001,23112.0,21407.87,Ishaan Singh,Mumbai,True,Bluetooth Earbuds,Electronics,True,Mumbai Andheri,West,True
 O000324,2025-07-16,C0097,P0045,4,499.0,192.72,S006,1996.0,1803.28,Meera Bose,Bengaluru,True,Car Phone Holder,Automotive,True,Pune Koregaon Park,West,True
-O000325,2025-02-04,C0023,P0036,2,1128.0,202.71,S006,2256.0,2053.29,Diya Iyer,Delhi,True,Insulated Casserole,Home & Kitchen,True,Pune Koregaon Park,West,True
 O000326,2025-09-24,C0011,P0026,1,333.0,66.71,S003,333.0,266.29,Aarav Rao,Kolkata,True,Water Bottle 1L,Home & Kitchen,True,Bengaluru Indiranagar,South,True
-O000327,2025-01-24,C0052,P0041,6,898.0,917.44,S001,5388.0,4470.56,Nisha Iyer,Bengaluru,True,Baby Diapers Pack,Baby & Kids,True,Mumbai Andheri,West,True
 O000328,2025-06-05,C0013,P0015,1,2411.0,501.53,S004,2411.0,1909.47,Pooja Iyer,Indore,True,Running Shoes,Footwear,True,Hyderabad Banjara Hills,South,True
 O000329,2025-12-01,C0055,P0048,8,788.0,104.18,S004,6304.0,6199.82,Rohan Menon,Lucknow,True,Garden Tool Set,Home & Garden,True,Hyderabad Banjara Hills,South,True
 O000330,2025-08-10,C0015,P0023,2,1339.0,271.56,S001,2678.0,2406.44,Priya Singh,Ahmedabad,True,Cotton Bedsheet Double,Home & Kitchen,True,Mumbai Andheri,West,True
@@ -347,17 +319,14 @@ O000345,2025-12-12,C0008,P0006,6,407.0,412.49,S007,2442.0,2029.51,Ishaan Desai,I
 O000346,2025-01-12,C0067,P0005,7,328.0,193.48,S001,2296.0,2102.52,Meera Iyer,Hyderabad,True,Assam Tea 500g,Grocery,True,Mumbai Andheri,West,True
 O000347,2025-08-07,C0032,P0037,5,401.0,178.52,S006,2005.0,1826.48,Vikram Sharma,Jaipur,True,Face Moisturizer 100ml,Personal Care,True,Pune Koregaon Park,West,True
 O000348,2025-06-13,C0060,P0023,1,1334.0,246.82,S007,1334.0,1087.18,Siddharth Menon,Kochi,True,Cotton Bedsheet Double,Home & Kitchen,True,Ahmedabad Satellite,West,True
-O000349,2025-05-17,C0022,P0033,7,1789.0,928.56,S010,12523.0,11594.44,Saanvi Nair,Bengaluru,True,Cricket Bat,Sports & Outdoors,True,Kochi Edappally,South,True
 O000350,2025-06-30,C0071,P0020,4,897.0,509.36,S008,3588.0,3078.64,Siddharth Mehta,Kochi,True,Non-stick Tawa,Home & Kitchen,True,Kolkata Salt Lake,East,True
 O000351,2025-02-05,C0009,P0047,4,260.0,70.26,S002,1040.0,969.74,Tanvi Joshi,Ahmedabad,True,Indoor Money Plant,Home & Garden,True,Delhi Connaught Place,North,True
 O000352,2025-12-16,C0058,P0048,3,832.0,174.36,S001,2496.0,2321.64,Meera Singh,Lucknow,True,Garden Tool Set,Home & Garden,True,Mumbai Andheri,West,True
 O000353,2025-09-06,C0009,P0015,1,2238.0,315.12,S010,2238.0,1922.88,Tanvi Joshi,Ahmedabad,True,Running Shoes,Footwear,True,Kochi Edappally,South,True
-O000354,2025-03-24,C0029,P0036,2,1070.0,324.9,S002,2140.0,1815.1,Kavya Patel,Delhi,True,Insulated Casserole,Home & Kitchen,True,Delhi Connaught Place,North,True
 O000355,2025-12-08,C0060,P0029,8,1529.0,1327.9,S005,12232.0,10904.1,Siddharth Menon,Kochi,True,Power Bank 10000mAh,Electronics,True,Chennai T Nagar,South,True
 O000356,2025-08-04,C0066,P0046,6,307.0,138.15,S008,1842.0,1703.85,Kavya Mehta,Hyderabad,True,Microfiber Cleaning Cloths,Automotive,True,Kolkata Salt Lake,East,True
 O000357,2025-12-26,C0078,P0015,3,2184.0,151.38,S007,6552.0,6400.62,Priya Menon,Ahmedabad,True,Running Shoes,Footwear,True,Ahmedabad Satellite,West,True
 O000358,2025-08-31,C0029,P0045,4,495.0,6.27,S010,1980.0,1973.73,Kavya Patel,Delhi,True,Car Phone Holder,Automotive,True,Kochi Edappally,South,True
-O000359,2025-11-12,C0018,P0041,4,933.0,148.09,S001,3732.0,3583.91,Diya Verma,Pune,True,Baby Diapers Pack,Baby & Kids,True,Mumbai Andheri,West,True
 O000360,2025-07-13,C0014,P0038,7,358.0,455.5,S010,2506.0,2050.5,Aarav Chopra,Delhi,True,Herbal Shampoo 650ml,Personal Care,True,Kochi Edappally,South,True
 O000361,2025-09-11,C0053,P0050,2,691.0,80.29,S007,1382.0,1301.71,Saanvi Desai,Mumbai,True,Cat Litter 5kg,Pet Supplies,True,Ahmedabad Satellite,West,True
 O000362,2025-07-18,C0022,P0044,6,611.0,618.3,S003,3666.0,3047.7,Saanvi Nair,Bengaluru,True,Story Books Set,Baby & Kids,True,Bengaluru Indiranagar,South,True
@@ -381,12 +350,10 @@ O000379,2025-03-27,C0099,P0027,6,2946.0,503.21,S005,17676.0,17172.79,Aarav Desai
 O000380,2025-02-07,C0034,P0047,5,238.0,77.13,S008,1190.0,1112.87,Siddharth Sharma,Kolkata,True,Indoor Money Plant,Home & Garden,True,Kolkata Salt Lake,East,True
 O000381,2025-12-28,C0007,P0047,6,254.0,131.85,S010,1524.0,1392.15,Tanvi Verma,Kolkata,True,Indoor Money Plant,Home & Garden,True,Kochi Edappally,South,True
 O000382,2025-07-29,C0071,P0022,8,2097.0,1511.78,S001,16776.0,15264.22,Siddharth Mehta,Kochi,True,Stainless Steel Dinner Set,Home & Kitchen,True,Mumbai Andheri,West,True
-O000383,2025-02-27,C0026,P0033,6,1775.0,598.03,S002,10650.0,10051.97,Neha Verma,Mumbai,True,Cricket Bat,Sports & Outdoors,True,Delhi Connaught Place,North,True
 O000384,2025-03-28,C0066,P0010,4,504.0,40.56,S001,2016.0,1975.44,Kavya Mehta,Hyderabad,True,Almonds 500g,Grocery,True,Mumbai Andheri,West,True
 O000385,2025-05-24,C0042,P0002,5,184.0,74.5,S002,920.0,845.5,Siddharth Kulkarni,Indore,True,Toor Dal 1kg,Grocery,True,Delhi Connaught Place,North,True
 O000386,2025-09-23,C0022,P0045,10,480.0,638.38,S008,4800.0,4161.62,Saanvi Nair,Bengaluru,True,Car Phone Holder,Automotive,True,Kolkata Salt Lake,East,True
 O000387,2025-07-28,C0083,P0003,1,151.0,27.21,S001,151.0,123.79,Siddharth Desai,Ahmedabad,True,Sunflower Oil 1L,Grocery,True,Mumbai Andheri,West,True
-O000388,2025-09-16,C0098,P0033,10,1759.0,1890.45,S009,17590.0,15699.55,Priya Nair,Kolkata,True,Cricket Bat,Sports & Outdoors,True,Jaipur C Scheme,North,True
 O000389,2025-11-18,C0005,P0037,10,414.0,493.03,S008,4140.0,3646.97,Nisha Verma,Chennai,True,Face Moisturizer 100ml,Personal Care,True,Kolkata Salt Lake,East,True
 O000390,2025-03-24,C0062,P0047,4,240.0,48.04,S009,960.0,911.96,Saanvi Mehta,Indore,True,Indoor Money Plant,Home & Garden,True,Jaipur C Scheme,North,True
 O000391,2025-10-22,C0051,P0043,7,1117.0,387.0,S005,7819.0,7432.0,Tanvi Joshi,Lucknow,True,School Backpack,Baby & Kids,True,Chennai T Nagar,South,True
@@ -411,12 +378,9 @@ O000409,2025-12-07,C0041,P0027,2,2988.0,1095.54,S004,5976.0,4880.46,Ishaan Singh
 O000410,2025-07-04,C0091,P0049,2,1329.0,464.66,S009,2658.0,2193.34,Kavya Rao,Jaipur,True,Dog Food 3kg,Pet Supplies,True,Jaipur C Scheme,North,True
 O000411,2025-07-22,C0027,P0026,4,338.0,32.55,S005,1352.0,1319.45,Meera Bose,Ahmedabad,True,Water Bottle 1L,Home & Kitchen,True,Chennai T Nagar,South,True
 O000412,2025-07-15,C0085,P0003,2,158.0,26.85,S004,316.0,289.15,Ananya Nair,Lucknow,True,Sunflower Oil 1L,Grocery,True,Hyderabad Banjara Hills,South,True
-O000413,2025-09-20,C0097,P0007,9,109.0,93.67,S003,981.0,887.33,Meera Bose,Bengaluru,True,Jaggery Powder 1kg,Grocery,True,Bengaluru Indiranagar,South,True
 O000414,2025-05-09,C0005,P0021,9,3471.0,528.21,S010,31239.0,30710.79,Nisha Verma,Chennai,True,Mixer Grinder 750W,Home & Kitchen,True,Kochi Edappally,South,True
-O000415,2025-12-12,C0003,P0041,9,918.0,1045.65,S002,8262.0,7216.35,Kavya Desai,Pune,True,Baby Diapers Pack,Baby & Kids,True,Delhi Connaught Place,North,True
 O000416,2025-05-10,C0036,P0014,9,822.0,324.81,S005,7398.0,7073.19,Vikram Joshi,Lucknow,True,Kids School Uniform Set,Apparel,True,Chennai T Nagar,South,True
 O000417,2025-11-28,C0078,P0024,8,825.0,297.13,S008,6600.0,6302.87,Priya Menon,Ahmedabad,True,LED Desk Lamp,Home & Kitchen,True,Kolkata Salt Lake,East,True
-O000418,2025-06-19,C0017,P0007,4,116.0,90.86,S008,464.0,373.14,Kiran Singh,Hyderabad,True,Jaggery Powder 1kg,Grocery,True,Kolkata Salt Lake,East,True
 O000419,2025-11-01,C0061,P0046,10,302.0,191.56,S009,3020.0,2828.44,Ananya Nair,Indore,True,Microfiber Cleaning Cloths,Automotive,True,Jaipur C Scheme,North,True
 O000420,2025-03-15,C0068,P0018,3,1006.0,183.18,S009,3018.0,2834.82,Aditi Chopra,Indore,True,Kids Sports Shoes,Footwear,True,Jaipur C Scheme,North,True
 O000421,2025-06-22,C0050,P0032,9,430.0,572.48,S004,3870.0,3297.52,Saanvi Pillai,Kochi,True,HDMI Cable 2m,Electronics,True,Hyderabad Banjara Hills,South,True
@@ -443,10 +407,8 @@ O000441,2025-11-05,C0070,P0039,9,532.0,10.92,S002,4788.0,4777.08,Diya Nair,Indor
 O000442,2025-04-26,C0057,P0035,3,1357.0,691.39,S006,4071.0,3379.61,Kiran Pillai,Bengaluru,True,Badminton Racket,Sports & Outdoors,True,Pune Koregaon Park,West,True
 O000443,2025-05-19,C0097,P0012,9,1452.0,1580.3,S007,13068.0,11487.7,Meera Bose,Bengaluru,True,Denim Jeans,Apparel,True,Ahmedabad Satellite,West,True
 O000444,2025-09-23,C0052,P0031,10,16595.0,16615.01,S010,165950.0,149334.99,Nisha Iyer,Bengaluru,True,Smartphone 128GB,Electronics,True,Kochi Edappally,South,True
-O000445,2025-08-03,C0056,P0007,4,110.0,47.1,S002,440.0,392.9,Aarav Sharma,Mumbai,True,Jaggery Powder 1kg,Grocery,True,Delhi Connaught Place,North,True
 O000446,2025-11-11,C0077,P0049,1,1318.0,84.27,S004,1318.0,1233.73,Kavya Kulkarni,Kolkata,True,Dog Food 3kg,Pet Supplies,True,Hyderabad Banjara Hills,South,True
 O000447,2025-08-02,C0042,P0026,2,336.0,9.18,S005,672.0,662.82,Siddharth Kulkarni,Indore,True,Water Bottle 1L,Home & Kitchen,True,Chennai T Nagar,South,True
-O000448,2025-01-05,C0025,P0040,3,1166.0,709.94,S006,3498.0,2788.06,Neha Iyer,Delhi,True,Electric Toothbrush,Personal Care,True,Pune Koregaon Park,West,True
 O000449,2025-04-14,C0065,P0014,9,805.0,999.33,S001,7245.0,6245.67,Rahul Mehta,Lucknow,True,Kids School Uniform Set,Apparel,True,Mumbai Andheri,West,True
 O000450,2025-06-11,C0084,P0019,1,2605.0,540.44,S010,2605.0,2064.56,Ananya Pillai,Delhi,True,Steel Pressure Cooker 5L,Home & Kitchen,True,Kochi Edappally,South,True
 O000451,2025-04-04,C0005,P0029,7,1569.0,1120.2,S005,10983.0,9862.8,Nisha Verma,Chennai,True,Power Bank 10000mAh,Electronics,True,Chennai T Nagar,South,True
@@ -464,26 +426,17 @@ O000462,2025-02-03,C0026,P0038,10,333.0,39.37,S004,3330.0,3290.63,Neha Verma,Mum
 O000463,2025-10-25,C0071,P0031,6,17442.0,2048.72,S005,104652.0,102603.28,Siddharth Mehta,Kochi,True,Smartphone 128GB,Electronics,True,Chennai T Nagar,South,True
 O000464,2025-06-05,C0031,P0019,3,2554.0,557.27,S001,7662.0,7104.73,Kavya Desai,Lucknow,True,Steel Pressure Cooker 5L,Home & Kitchen,True,Mumbai Andheri,West,True
 O000465,2025-11-03,C0035,P0002,2,190.0,11.69,S010,380.0,368.31,Diya Khan,Ahmedabad,True,Toor Dal 1kg,Grocery,True,Kochi Edappally,South,True
-O000466,2025-08-23,C0030,P0036,6,1096.0,624.47,S010,6576.0,5951.53,Vikram Kapoor,Delhi,True,Insulated Casserole,Home & Kitchen,True,Kochi Edappally,South,True
 O000467,2025-05-07,C0063,P0008,10,143.0,162.92,S005,1430.0,1267.08,Kiran Patel,Chennai,True,Mixed Pickle 500g,Grocery,True,Chennai T Nagar,South,True
 O000468,2025-02-03,C0068,P0006,2,410.0,102.12,S004,820.0,717.88,Aditi Chopra,Indore,True,Filter Coffee 500g,Grocery,True,Hyderabad Banjara Hills,South,True
-O000469,2025-08-09,C0099,P0007,9,118.0,36.6,S009,1062.0,1025.4,Aarav Desai,Pune,True,Jaggery Powder 1kg,Grocery,True,Jaipur C Scheme,North,True
-O000470,2025-04-15,C0028,P0036,2,1058.0,188.49,S001,2116.0,1927.51,Kiran Chopra,Ahmedabad,True,Insulated Casserole,Home & Kitchen,True,Mumbai Andheri,West,True
 O000471,2025-03-08,C0056,P0025,7,617.0,249.14,S009,4319.0,4069.86,Aarav Sharma,Mumbai,True,Storage Container Set,Home & Kitchen,True,Jaipur C Scheme,North,True
 O000472,2025-09-04,C0036,P0044,2,577.0,162.32,S007,1154.0,991.68,Vikram Joshi,Lucknow,True,Story Books Set,Baby & Kids,True,Ahmedabad Satellite,West,True
-O000473,2025-05-18,C0059,P0040,10,1252.0,69.85,S002,12520.0,12450.15,Ananya Kapoor,Kolkata,True,Electric Toothbrush,Personal Care,True,Delhi Connaught Place,North,True
-O000474,2025-08-06,C0012,P0036,7,1085.0,1176.59,S009,7595.0,6418.41,Vikram Patel,Hyderabad,True,Insulated Casserole,Home & Kitchen,True,Jaipur C Scheme,North,True
 O000475,2025-04-26,C0095,P0018,3,1009.0,106.24,S009,3027.0,2920.76,Aarav Singh,Kochi,True,Kids Sports Shoes,Footwear,True,Jaipur C Scheme,North,True
 O000476,2025-01-24,C0059,P0019,7,2454.0,1831.55,S007,17178.0,15346.45,Ananya Kapoor,Kolkata,True,Steel Pressure Cooker 5L,Home & Kitchen,True,Ahmedabad Satellite,West,True
 O000477,2025-04-24,C0024,P0003,9,159.0,208.2,S001,1431.0,1222.8,Ishaan Das,Pune,True,Sunflower Oil 1L,Grocery,True,Mumbai Andheri,West,True
 O000478,2025-03-30,C0091,P0026,9,349.0,379.81,S009,3141.0,2761.19,Kavya Rao,Jaipur,True,Water Bottle 1L,Home & Kitchen,True,Jaipur C Scheme,North,True
-O000479,2025-05-07,C0059,P0007,5,120.0,77.6,S004,600.0,522.4,Ananya Kapoor,Kolkata,True,Jaggery Powder 1kg,Grocery,True,Hyderabad Banjara Hills,South,True
 O000480,2025-05-06,C0064,P0026,4,348.0,5.87,S007,1392.0,1386.13,Aditya Verma,Ahmedabad,True,Water Bottle 1L,Home & Kitchen,True,Ahmedabad Satellite,West,True
 O000481,2025-09-18,C0057,P0031,4,17076.0,2153.62,S002,68304.0,66150.38,Kiran Pillai,Bengaluru,True,Smartphone 128GB,Electronics,True,Delhi Connaught Place,North,True
-O000482,2025-08-04,C0024,P0007,2,120.0,29.4,S008,240.0,210.6,Ishaan Das,Pune,True,Jaggery Powder 1kg,Grocery,True,Kolkata Salt Lake,East,True
-O000483,2025-02-07,C0034,P0036,4,1067.0,619.09,S005,4268.0,3648.91,Siddharth Sharma,Kolkata,True,Insulated Casserole,Home & Kitchen,True,Chennai T Nagar,South,True
 O000484,2025-06-02,C0078,P0023,8,1339.0,833.84,S006,10712.0,9878.16,Priya Menon,Ahmedabad,True,Cotton Bedsheet Double,Home & Kitchen,True,Pune Koregaon Park,West,True
-O000485,2025-07-18,C0084,P0033,3,1786.0,702.01,S006,5358.0,4655.99,Ananya Pillai,Delhi,True,Cricket Bat,Sports & Outdoors,True,Pune Koregaon Park,West,True
 O000486,2025-12-16,C0047,P0020,10,893.0,1608.36,S010,8930.0,7321.64,Kiran Khan,Kolkata,True,Non-stick Tawa,Home & Kitchen,True,Kochi Edappally,South,True
 O000487,2025-07-09,C0090,P0014,4,838.0,607.05,S004,3352.0,2744.95,Aditi Menon,Lucknow,True,Kids School Uniform Set,Apparel,True,Hyderabad Banjara Hills,South,True
 O000488,2025-04-25,C0092,P0021,10,3502.0,4492.7,S007,35020.0,30527.3,Rohan Kulkarni,Mumbai,True,Mixer Grinder 750W,Home & Kitchen,True,Ahmedabad Satellite,West,True
