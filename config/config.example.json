@@ -1,3 +1,4 @@
+
 {
   "project": {
     "name": "NovaMart ETL Pipeline",
@@ -9,13 +10,14 @@
     "products": "data/raw/products.csv",
     "stores": "data/raw/stores.csv",
     "processed": "data/processed",
-    "rejected": "data/rejected"
+    "rejected": "data/rejected",
+    "run_logs": "reports/run_logs"
   },
   "database": {
-    "host": "localhost",
-    "port": 3306,
-    "database": "NovaMart_ETL_DB",
-    "user": "YOUR_MYSQL_USERNAME",
+    "host_env": "DB_HOST",
+    "port_env": "DB_PORT",
+    "database_env": "DB_NAME",
+    "user_env": "DB_USER",
     "password_env": "DB_PASSWORD"
   },
   "validation": {

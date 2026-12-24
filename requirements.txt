@@ -4,3 +4,6 @@ numpy
 mysql-connector-python
 python-dotenv
 pytest
+sqlalchemy
+pymysql
+

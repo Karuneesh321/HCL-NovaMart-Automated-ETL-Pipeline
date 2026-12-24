@@ -8,4 +8,4 @@ INC-06,Partial database load,PENDING,Transaction recovery required
 INC-07,Incorrect sales totals,PASS,Transformation calculation verification
 INC-08,Invalid order date,PASS,Python date validation
 INC-09,Empty input,PASS,Python structural validation
-INC-10,Logging gap,PENDING,Pipeline audit integration required
+INC-10,Logging gap,PASS,Run-scoped JSONL; run IDs/timestamps/status; stage failure; recovery; logging fallback tests
