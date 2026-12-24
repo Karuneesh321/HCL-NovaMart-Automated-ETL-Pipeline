@@ -1,14 +1,32 @@
 
+import os
+
 import pandas as pd
 import pytest
-from sqlalchemy import text
+from sqlalchemy import create_engine, event, text
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.engine import URL
 from src.loading.load import load_sales_data
 
 @pytest.fixture
 def db_engine():
-    from src.database.connection import get_db_connection
+    database = os.getenv("NOVAMART_TEST_DB_NAME")
+    if not database:
+        pytest.skip("Set NOVAMART_TEST_DB_NAME=novamart_etl_test_db to run MySQL tests.")
+    if database != "novamart_etl_test_db":
+        pytest.fail("NOVAMART_TEST_DB_NAME must equal novamart_etl_test_db exactly.")
 
-    engine = get_db_connection()
+    user = os.getenv("DB_USER")
+    password = os.getenv("DB_PASSWORD")
+    host = os.getenv("DB_HOST")
+    if not user or password is None or not host:
+        pytest.skip("Set DB_USER, DB_PASSWORD, and DB_HOST for isolated MySQL tests.")
+    port = int(os.getenv("DB_PORT", "3306"))
+
+    engine = create_engine(URL.create(
+        "mysql+pymysql", username=user, password=password,
+        host=host, port=port, database=database
+    ), pool_pre_ping=True)
 
     with engine.begin() as connection:
         connection.execute(text("DROP TABLE IF EXISTS sales_loader_test"))
@@ -119,11 +137,32 @@ def test_insert_failure_rolls_back_batch(db_engine):
     order_ids = [f"ROLLBACK_{i:04d}" for i in range(1001)]
     dataframe = make_sales_data(order_ids)
 
-    # The final row violates the database CHECK constraint.
+    # The first 1000-row executemany succeeds, then the second batch fails.
     dataframe.loc[dataframe.index[-1], "quantity"] = -1
 
-    with pytest.raises(Exception):
-        load_sales_data(dataframe, db_engine, "sales_loader_test")
+    attempted_batches = []
+    successful_batches = []
+
+    def record_batch_attempt(connection, cursor, statement, parameters, context, executemany):
+        if "sales_loader_test" in statement.lower() and statement.lstrip().lower().startswith("insert"):
+            attempted_batches.append(len(parameters) if executemany else 1)
+
+    def record_successful_batch(connection, cursor, statement, parameters, context, executemany):
+        if "sales_loader_test" in statement.lower() and statement.lstrip().lower().startswith("insert"):
+            successful_batches.append(len(parameters) if executemany else 1)
+
+    event.listen(db_engine, "before_cursor_execute", record_batch_attempt)
+    event.listen(db_engine, "after_cursor_execute", record_successful_batch)
+    try:
+        with pytest.raises(OperationalError) as error:
+            load_sales_data(dataframe, db_engine, "sales_loader_test")
+    finally:
+        event.remove(db_engine, "before_cursor_execute", record_batch_attempt)
+        event.remove(db_engine, "after_cursor_execute", record_successful_batch)
+
+    assert attempted_batches == [1000, 1]
+    assert successful_batches == [1000]
+    assert error.value.orig.args[0] == 3819
 
     # Earlier inserted rows must also be rolled back.
     assert get_order_count(db_engine) == 0
