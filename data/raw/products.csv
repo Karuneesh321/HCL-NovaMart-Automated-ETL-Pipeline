@@ -1,0 +1,51 @@
+product_id,product_name,category,standard_price,active_flag
+P0001,Basmati Rice 5kg,Grocery,649,Y
+P0002,Toor Dal 1kg,Grocery,189,Y
+P0003,Sunflower Oil 1L,Grocery,159,Y
+P0004,Whole Wheat Atta 5kg,Grocery,279,Y
+P0005,Assam Tea 500g,Grocery,325,Y
+P0006,Filter Coffee 500g,Grocery,410,Y
+P0007,Jaggery Powder 1kg,Grocery,115,N
+P0008,Mixed Pickle 500g,Grocery,145,Y
+P0009,Dark Chocolate 100g,Grocery,120,Y
+P0010,Almonds 500g,Grocery,499,Y
+P0011,Cotton Kurta,Apparel,899,Y
+P0012,Denim Jeans,Apparel,1499,Y
+P0013,Cotton Saree,Apparel,1899,Y
+P0014,Kids School Uniform Set,Apparel,799,Y
+P0015,Running Shoes,Footwear,2299,Y
+P0016,Leather Sandals,Footwear,1199,Y
+P0017,Canvas Sneakers,Footwear,1599,Y
+P0018,Kids Sports Shoes,Footwear,999,Y
+P0019,Steel Pressure Cooker 5L,Home & Kitchen,2499,Y
+P0020,Non-stick Tawa,Home & Kitchen,899,Y
+P0021,Mixer Grinder 750W,Home & Kitchen,3499,Y
+P0022,Stainless Steel Dinner Set,Home & Kitchen,1999,Y
+P0023,Cotton Bedsheet Double,Home & Kitchen,1299,Y
+P0024,LED Desk Lamp,Home & Kitchen,799,Y
+P0025,Storage Container Set,Home & Kitchen,599,Y
+P0026,Water Bottle 1L,Home & Kitchen,349,Y
+P0027,Bluetooth Earbuds,Electronics,2999,Y
+P0028,Wireless Mouse,Electronics,799,Y
+P0029,Power Bank 10000mAh,Electronics,1599,Y
+P0030,USB-C Fast Charger,Electronics,999,Y
+P0031,Smartphone 128GB,Electronics,16999,Y
+P0032,HDMI Cable 2m,Electronics,449,Y
+P0033,Cricket Bat,Sports & Outdoors,1799,N
+P0034,Yoga Mat,Sports & Outdoors,699,Y
+P0035,Badminton Racket,Sports & Outdoors,1299,Y
+P0036,Insulated Casserole,Home & Kitchen,1099,N
+P0037,Face Moisturizer 100ml,Personal Care,399,Y
+P0038,Herbal Shampoo 650ml,Personal Care,349,Y
+P0039,Sunscreen SPF 50,Personal Care,549,Y
+P0040,Electric Toothbrush,Personal Care,1199,N
+P0041,Baby Diapers Pack,Baby & Kids,899,N
+P0042,Building Blocks Set,Baby & Kids,1299,Y
+P0043,School Backpack,Baby & Kids,1099,Y
+P0044,Story Books Set,Baby & Kids,599,Y
+P0045,Car Phone Holder,Automotive,499,Y
+P0046,Microfiber Cleaning Cloths,Automotive,299,Y
+P0047,Indoor Money Plant,Home & Garden,249,Y
+P0048,Garden Tool Set,Home & Garden,799,Y
+P0049,Dog Food 3kg,Pet Supplies,1299,Y
+P0050,Cat Litter 5kg,Pet Supplies,699,Y

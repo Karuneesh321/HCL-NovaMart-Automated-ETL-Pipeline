@@ -1,0 +1,11 @@
+incident_id,scenario,status,verification_scope
+INC-01,Missing discount column,PASS,Python schema validation
+INC-02,Incorrect quantity datatype,PASS,Python record validation
+INC-03,Duplicate delivery,PASS,Within-batch duplicate prevention
+INC-04,Broken product reference,PASS,Referential integrity validation
+INC-05,Database unavailable,PENDING,Database integration required
+INC-06,Partial database load,PENDING,Transaction recovery required
+INC-07,Incorrect sales totals,PASS,Transformation calculation verification
+INC-08,Invalid order date,PASS,Python date validation
+INC-09,Empty input,PASS,Python structural validation
+INC-10,Logging gap,PASS,Run-scoped JSONL; run IDs/timestamps/status; stage failure; recovery; logging fallback tests

@@ -8,14 +8,31 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-def get_db_connection() -> Engine:
-    """Create and return a MySQL database engine."""
+def _required_environment_value(name: str) -> str:
+    """Read a required database setting without exposing its value."""
+    value = os.getenv(name)
+    if value is None or not value.strip():
+        raise RuntimeError(f"Required database environment variable {name} is not set.")
+    return value.strip()
 
-    user = os.getenv("DB_USER", "root")
-    password = os.getenv("DB_PASSWORD", "")
-    host = os.getenv("DB_HOST", "localhost")
-    port = int(os.getenv("DB_PORT", "3306"))
-    database = os.getenv("DB_NAME", "novamart_etl_db")
+
+def get_db_connection() -> Engine:
+    """Create a MySQL engine from explicitly supplied environment settings.
+
+    DB_USER, DB_PASSWORD, DB_HOST, and DB_NAME are mandatory. DB_PORT may be
+    omitted and then uses the standard MySQL port.
+    """
+    user = _required_environment_value("DB_USER")
+    password = _required_environment_value("DB_PASSWORD")
+    host = _required_environment_value("DB_HOST")
+    database = _required_environment_value("DB_NAME")
+    raw_port = os.getenv("DB_PORT", "3306")
+    try:
+        port = int(raw_port)
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError("DB_PORT must be a valid integer.") from exc
+    if not 1 <= port <= 65535:
+        raise RuntimeError("DB_PORT must be between 1 and 65535.")
 
     connection_url = URL.create(
         drivername="mysql+pymysql",
@@ -23,16 +40,13 @@ def get_db_connection() -> Engine:
         password=password,
         host=host,
         port=port,
-        database=database
+        database=database,
     )
-
-    engine = create_engine(
+    return create_engine(
         connection_url,
         pool_pre_ping=True,
-        pool_recycle=3600
+        pool_recycle=3600,
     )
-
-    return engine
 
 
 def test_connection(engine: Engine) -> bool:
@@ -46,7 +60,7 @@ def test_connection(engine: Engine) -> bool:
         return True
 
     except Exception as error:
-        print(f"MySQL connection failed: {error}")
+        print(f"MySQL connection failed ({type(error).__name__}).")
         return False
 
 

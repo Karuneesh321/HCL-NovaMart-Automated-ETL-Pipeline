@@ -86,4 +86,3 @@ def load_sales_data(
     except Exception:
         LOGGER.exception("Failed to load sales data into MySQL.")
         raise
-

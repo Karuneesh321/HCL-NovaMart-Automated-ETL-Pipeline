@@ -1,0 +1,32 @@
+{
+    "run_id": "534458a5b4ad4724a83076038f73ac04",
+    "source_count": 500,
+    "valid_count": 453,
+    "rejected_count": 47,
+    "duplicate_count": 0,
+    "missing_mandatory_count": 0,
+    "missing_mandatory_cells": 0,
+    "valid_percentage": 90.6,
+    "rejected_percentage": 9.4,
+    "rule_counts": {
+        "MISSING_CUSTOMER_ID": 0,
+        "MISSING_DISCOUNT": 0,
+        "MISSING_ORDER_DATE": 0,
+        "MISSING_ORDER_ID": 0,
+        "MISSING_PRODUCT_ID": 0,
+        "MISSING_QUANTITY": 0,
+        "MISSING_STORE_ID": 0,
+        "MISSING_UNIT_PRICE": 0,
+        "DUPLICATE_ORDER_ID": 0,
+        "UNKNOWN_CUSTOMER": 0,
+        "UNKNOWN_PRODUCT": 0,
+        "UNKNOWN_STORE": 0,
+        "INVALID_QUANTITY": 0,
+        "INVALID_UNIT_PRICE": 0,
+        "INVALID_DISCOUNT": 0,
+        "DISCOUNT_EXCEEDS_GROSS": 0,
+        "INVALID_ORDER_DATE": 0,
+        "INACTIVE_OR_UNVERIFIED_PRODUCT": 47
+    },
+    "count_reconciliation_passed": true
+}

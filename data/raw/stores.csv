@@ -1,0 +1,11 @@
+store_id,store_name,city,region
+S001,Mumbai Andheri,Mumbai,West
+S002,Delhi Connaught Place,Delhi,North
+S003,Bengaluru Indiranagar,Bengaluru,South
+S004,Hyderabad Banjara Hills,Hyderabad,South
+S005,Chennai T Nagar,Chennai,South
+S006,Pune Koregaon Park,Pune,West
+S007,Ahmedabad Satellite,Ahmedabad,West
+S008,Kolkata Salt Lake,Kolkata,East
+S009,Jaipur C Scheme,Jaipur,North
+S010,Kochi Edappally,Kochi,South
